@@ -6,14 +6,14 @@ async function expectFocusInsideSidebar(page: Page) {
   await expect.poll(() => sidebar(page).evaluate(panel => panel.contains(document.activeElement))).toBe(true);
 }
 
-test("desktop sidebar previews on hover without moving content and can stay pinned open", async ({ page }) => {
+test("desktop sidebar previews on hover and closes without moving content", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.mouse.move(600, 160);
   const panel = sidebar(page);
   await expect(panel).toHaveAttribute("data-expanded", "false");
-  await expect(panel).toHaveAttribute("data-pinned", "false");
   await expect(panel).toHaveCSS("width", "72px");
+  await expect(panel.getByRole("button", { name: /메뉴 고정/ })).toHaveCount(0);
   const collapsedPosition = await mainPosition(page);
   await page.screenshot({ path: "test-results/sidebar-collapsed.png", fullPage: false });
 
@@ -26,23 +26,15 @@ test("desktop sidebar previews on hover without moving content and can stay pinn
   await page.mouse.move(600, 160);
   await expect(panel).toHaveAttribute("data-expanded", "false");
   await expect(panel).toHaveCSS("width", "72px");
+  expect(await mainPosition(page)).toBeCloseTo(collapsedPosition, 1);
 
-  await panel.getByRole("button", { name: "메뉴 고정", exact: true }).click();
-  const unpin = panel.getByRole("button", { name: "메뉴 고정 해제", exact: true });
-  await expect(unpin).toHaveAttribute("aria-pressed", "true");
-  await expect(panel).toHaveAttribute("data-pinned", "true");
-  await page.mouse.move(600, 160);
-  await page.getByRole("textbox", { name: "기업명 또는 직무 검색" }).focus();
-  await expect(panel).toHaveCSS("width", "216px");
-  await expect.poll(() => mainPosition(page)).toBeGreaterThan(collapsedPosition + 100);
-  await page.screenshot({ path: "test-results/sidebar-pinned.png", fullPage: false });
-
-  await unpin.click();
-  await page.mouse.move(600, 160);
-  await page.getByRole("textbox", { name: "기업명 또는 직무 검색" }).focus();
-  await expect(panel).toHaveAttribute("data-pinned", "false");
+  await panel.hover();
+  await panel.getByRole("button", { name: "모든 공고", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("모든 공고");
   await expect(panel).toHaveAttribute("data-expanded", "false");
-  await expect.poll(() => mainPosition(page)).toBeCloseTo(collapsedPosition, 1);
+  await expect(panel).toHaveCSS("width", "72px");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  expect(await mainPosition(page)).toBeCloseTo(collapsedPosition, 1);
 });
 
 test("keyboard focus reveals desktop navigation and Escape collapses it without losing access", async ({ page }) => {
@@ -50,20 +42,23 @@ test("keyboard focus reveals desktop navigation and Escape collapses it without 
   await page.goto("/");
   await page.mouse.move(600, 160);
   const panel = sidebar(page);
-  const pin = panel.getByRole("button", { name: "메뉴 고정", exact: true });
-  await pin.focus();
+  const home = panel.getByRole("link", { name: "마감노트 홈", exact: true });
+  await home.focus();
   await expect(panel).toHaveAttribute("data-expanded", "true");
   await page.keyboard.press("Escape");
   await expect(panel).toHaveAttribute("data-expanded", "false");
-  await expect(panel).toHaveAttribute("data-pinned", "false");
-  await expect(pin).toBeFocused();
+  await expect(home).toBeFocused();
 
+  await page.keyboard.press("Tab");
+  await expect(panel.getByRole("button", { name: "지원 캘린더", exact: true })).toBeFocused();
+  await expect(panel).toHaveAttribute("data-expanded", "true");
   const allJobs = panel.getByRole("button", { name: "모든 공고", exact: true });
   await allJobs.focus();
-  await expect(panel).toHaveAttribute("data-expanded", "true");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("모든 공고");
   await expect(allJobs).toHaveAttribute("aria-current", "page");
+  await expect(panel).toHaveAttribute("data-expanded", "false");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 });
 
 test("mobile menu traps focus, leaves calendar space available, and closes after navigation", async ({ page }) => {

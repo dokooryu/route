@@ -26,7 +26,6 @@ export function Dashboard() {
   const [today, setToday] = useState("");
   const [month, setMonth] = useState({ year: 2026, month: 0 });
   const [selectedDay, setSelectedDay] = useState("");
-  const [menuPinned, setMenuPinned] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const [view, setView] = useState<View>("calendar");
@@ -87,8 +86,8 @@ export function Dashboard() {
   const add = () => setEditor({});
   const viewTitle = view === "compare" ? "지원 조합 비교" : view === "calendar" ? "지원 캘린더" : view === "all" ? "모든 공고" : "미확정·상시채용";
   return (
-    <div className={`app-shell ${menuPinned ? "sidebar-pinned" : ""}`}>
-      <Sidebar view={view} onNavigate={setView} jobCount={jobs.length} pendingCount={jobs.filter(job => job.deadlineStatus !== "scheduled").length} pinned={menuPinned} onPinnedChange={setMenuPinned} mobileOpen={mobileMenuOpen} onMobileChange={setMobileMenuOpen} triggerRef={menuTriggerRef}/>
+    <div className="app-shell">
+      <Sidebar view={view} onNavigate={setView} jobCount={jobs.length} pendingCount={jobs.filter(job => job.deadlineStatus !== "scheduled").length} mobileOpen={mobileMenuOpen} onMobileChange={setMobileMenuOpen} triggerRef={menuTriggerRef}/>
       <div className="main-shell">
         <header className="topbar"><div className="topbar-title"><button className="icon-button mobile-menu-toggle" ref={menuTriggerRef} aria-label={mobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={mobileMenuOpen} aria-controls="app-navigation" onClick={() => setMobileMenuOpen(old => !old)}><Menu size={20}/></button><span>내 지원 일정</span></div><div className="topbar-meta"><span className="topbar-date">{today.replaceAll("-", ".")}</span></div></header>
         <main>

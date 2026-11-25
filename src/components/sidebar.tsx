@@ -1,28 +1,26 @@
 "use client";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { CalendarDays, Clock3, FolderOpen, GitCompareArrows, Pin, PinOff, X } from "lucide-react";
+import { CalendarDays, Clock3, FolderOpen, GitCompareArrows, X } from "lucide-react";
 export type View = "calendar" | "all" | "pending" | "compare";
 interface SidebarProps {
   view: View;
   onNavigate: (view: View) => void;
   jobCount: number;
   pendingCount: number;
-  pinned: boolean;
-  onPinnedChange: (value: boolean) => void;
   mobileOpen: boolean;
   onMobileChange: (value: boolean) => void;
   triggerRef: RefObject<HTMLButtonElement | null>;
 }
-export function Sidebar({ view, onNavigate, jobCount, pendingCount, pinned, onPinnedChange, mobileOpen, onMobileChange, triggerRef }: SidebarProps) {
+export function Sidebar({ view, onNavigate, jobCount, pendingCount, mobileOpen, onMobileChange, triggerRef }: SidebarProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLButtonElement>(null);
-  const skipPinFocus = useRef(false);
+  const homeRef = useRef<HTMLAnchorElement>(null);
+  const skipHomeFocus = useRef(false);
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const expanded = isMobile ? mobileOpen : pinned || (!dismissed && (hovered || focused));
+  const expanded = isMobile ? mobileOpen : !dismissed && (hovered || focused);
   useEffect(() => {
     const media = window.matchMedia("(max-width: 760px)");
     const sync = () => {
@@ -47,7 +45,7 @@ export function Sidebar({ view, onNavigate, jobCount, pendingCount, pinned, onPi
       if (main) main.inert = wasInert;
       document.body.style.overflow = previousOverflow;
       if (window.matchMedia("(max-width: 760px)").matches) triggerRef.current?.focus();
-      else pinRef.current?.focus();
+      else homeRef.current?.focus();
     };
   }, [isMobile, mobileOpen, triggerRef]);
   useEffect(() => {
@@ -58,8 +56,8 @@ export function Sidebar({ view, onNavigate, jobCount, pendingCount, pinned, onPi
         if (isMobile) onMobileChange(false);
         else {
           if (leaveTimer.current) clearTimeout(leaveTimer.current);
-          onPinnedChange(false); setHovered(false); setFocused(false); setDismissed(true);
-          skipPinFocus.current = true; pinRef.current?.focus();
+          setHovered(false); setFocused(false); setDismissed(true);
+          skipHomeFocus.current = true; homeRef.current?.focus();
         }
       }
       if (event.key === "Tab" && isMobile && mobileOpen) {
@@ -73,15 +71,13 @@ export function Sidebar({ view, onNavigate, jobCount, pendingCount, pinned, onPi
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [expanded, isMobile, mobileOpen, onMobileChange, onPinnedChange]);
+  }, [expanded, isMobile, mobileOpen, onMobileChange]);
   function navigate(next: View) {
     onNavigate(next);
     if (isMobile) { onMobileChange(false); return; }
-    if (!pinned) {
-      if (leaveTimer.current) clearTimeout(leaveTimer.current);
-      setHovered(false); setFocused(false); setDismissed(true);
-      requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
-    }
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    setHovered(false); setFocused(false); setDismissed(true);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
   }
   const items = [
     { id: "calendar" as const, label: "지원 캘린더", icon: CalendarDays },
@@ -94,29 +90,26 @@ export function Sidebar({ view, onNavigate, jobCount, pendingCount, pinned, onPi
     <aside id="app-navigation" className="sidebar" ref={panelRef} aria-label="주 메뉴 패널"
       role={isMobile && mobileOpen ? "dialog" : undefined} aria-modal={isMobile && mobileOpen ? true : undefined}
       aria-hidden={isMobile && !mobileOpen ? true : undefined} inert={isMobile && !mobileOpen}
-      data-expanded={expanded} data-pinned={pinned}
+      data-expanded={expanded}
       onPointerEnter={event => {
         if (isMobile || event.pointerType !== "mouse") return;
         if (leaveTimer.current) clearTimeout(leaveTimer.current);
-        skipPinFocus.current = false; setDismissed(false); setHovered(true);
+        skipHomeFocus.current = false; setDismissed(false); setHovered(true);
       }}
       onPointerLeave={() => {
         if (isMobile) return;
-        leaveTimer.current = setTimeout(() => { setHovered(false); setDismissed(false); skipPinFocus.current = false; }, 140);
+        leaveTimer.current = setTimeout(() => { setHovered(false); setDismissed(false); skipHomeFocus.current = false; }, 140);
       }}
       onFocusCapture={event => {
-        if (isMobile || (skipPinFocus.current && event.target === pinRef.current)) return;
-        skipPinFocus.current = false; setDismissed(false); setFocused(true);
+        if (isMobile || (skipHomeFocus.current && event.target === homeRef.current)) return;
+        skipHomeFocus.current = false; setDismissed(false); setFocused(true);
       }}
       onBlurCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setFocused(false); setDismissed(false); skipPinFocus.current = false;
+          setFocused(false); setDismissed(false); skipHomeFocus.current = false;
         }
       }}>
-      <div className="sidebar-header"><a className="brand" href="/" aria-label="마감노트 홈"><span className="brand-mark"><CalendarDays size={22}/></span><span className="brand-name">마감노트</span></a><button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => onMobileChange(false)}><X size={20}/></button></div>
-      <button className="sidebar-pin" ref={pinRef} aria-label={pinned ? "메뉴 고정 해제" : "메뉴 고정"} aria-pressed={pinned} aria-expanded={expanded} aria-controls="main-navigation" title={pinned ? "메뉴 고정 해제" : "메뉴 고정"} onClick={() => { onPinnedChange(!pinned); setDismissed(false); }}>
-        {pinned ? <PinOff size={18}/> : <Pin size={18}/>}<span className="sidebar-control-label">{pinned ? "메뉴 고정 해제" : "메뉴 고정"}</span>
-      </button>
+      <div className="sidebar-header"><a className="brand" ref={homeRef} href="/" aria-label="마감노트 홈"><span className="brand-mark"><CalendarDays size={22}/></span><span className="brand-name">마감노트</span></a><button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => onMobileChange(false)}><X size={20}/></button></div>
       <div className="workspace-label">지원 관리</div>
       <nav id="main-navigation" aria-label="주 메뉴">{items.map(item => <button key={item.id} className={view === item.id ? "active" : ""} aria-label={item.label} aria-current={view === item.id ? "page" : undefined} title={!expanded ? item.label : undefined} onClick={() => navigate(item.id)}><item.icon size={19}/><span className="nav-label">{item.label}</span>{item.count !== undefined && <span className="nav-count">{item.count}</span>}</button>)}</nav>
     </aside>
