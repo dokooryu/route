@@ -1,0 +1,22 @@
+import { expect, test } from "@playwright/test";
+test("live KakaoBank posting: correct deadline reaches the calendar", async ({ page }) => {
+  test.skip(!process.env.LIVE_KAKAOBANK_E2E, "Opt in to external requests with LIVE_KAKAOBANK_E2E=1.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "공고 등록", exact: true }).first().click();
+  await page.getByLabel("채용 공고 URL").fill("https://recruit.kakaobank.com/jobs/269180");
+  await page.getByRole("button", { name: "공고 분석하기" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("textbox", { name: /기업명/ })).toHaveValue("카카오뱅크", { timeout: 18000 });
+  await expect(dialog.getByRole("textbox", { name: /직무/ })).toHaveValue("인증 플랫폼 기획 담당자 (채용연계형 인턴)");
+  await expect(dialog.getByLabel("마감일", { exact: true })).toHaveValue("2026-11-02");
+  await expect(dialog.getByLabel(/마감 시간/)).toHaveValue("23:59");
+  await expect(dialog).toContainText("공고 상세 정보에서 확인했습니다.");
+  expect(await page.evaluate(() => localStorage.getItem("deadline-note:jobs:v1"))).toBeNull();
+  await page.getByRole("button", { name: "확인 후 등록" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const cell = page.locator(".calendar-cell").filter({ has: page.getByRole("button", { name: "2026-11-02 일정 보기", exact: true }) });
+  await expect(cell.locator(".calendar-event")).toContainText("카카오뱅크");
+  await expect(cell.locator(".calendar-event")).toContainText("23:59");
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("deadline-note:jobs:v1")!).jobs[0]);
+  expect(stored).toMatchObject({ company: "카카오뱅크", deadlineDate: "2026-11-02", deadlineTime: "23:59", deadlineStatus: "scheduled" });
+});

@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+test("live Kia application deadline reaches the calendar", async ({ page }) => {
+  test.skip(!process.env.LIVE_KIA_E2E, "Set LIVE_KIA_E2E=1 to analyze the real public posting.");
+  test.setTimeout(45000);
+  const source = "https://career.kia.com/apply/applyView.kc?recuYy=2026&recuType=N3&recuCls=21";
+  await page.goto("/");
+  await page.getByRole("button", { name: "공고 등록", exact: true }).first().click();
+  await page.getByLabel("채용 공고 URL").fill(source);
+  const responsePromise = page.waitForResponse(response => response.url().endsWith("/api/analyze") && response.request().method() === "POST", { timeout: 20000 });
+  await page.getByRole("button", { name: "공고 분석하기" }).click();
+  const response = await responsePromise;
+  const result = await response.json();
+  expect(response.status(), JSON.stringify(result)).toBe(200);
+  expect(result.draft, JSON.stringify(result)).toMatchObject({ company: "기아", deadlineDate: "2026-11-04", deadlineTime: "11:00", deadlineStatus: "scheduled" });
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("textbox", { name: /기업명/ })).toHaveValue("기아");
+  await expect(dialog.getByRole("textbox", { name: /직무/ })).toHaveValue("[26년 하반기 전환형 인턴] 국내사업 - 판매/마케팅/상품/경영지원/서비스기술");
+  await expect(dialog.getByLabel("마감일", { exact: true })).toHaveValue("2026-11-04");
+  await expect(dialog.getByLabel(/마감 시간/)).toHaveValue("11:00");
+  expect(await page.evaluate(() => localStorage.getItem("deadline-note:jobs:v1"))).toBeNull();
+  await page.getByRole("button", { name: "확인 후 등록" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const cell = page.locator(".calendar-cell").filter({ has: page.getByRole("button", { name: "2026-11-04 일정 보기", exact: true }) });
+  await expect(cell.locator(".calendar-event")).toContainText("기아");
+  await expect(cell.locator(".calendar-event")).toContainText("11:00");
+  await cell.locator(".calendar-event").click();
+  await expect(page.getByRole("link", { name: /원본 공고 열기/ })).toHaveAttribute("href", source);
+});

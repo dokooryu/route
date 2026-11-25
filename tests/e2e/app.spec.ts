@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+test("manual registration, persistence, duplicate prevention, editing and deletion", async ({ page }) => {
+  const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("지원 캘린더");
+  await page.getByRole("button", { name: "공고 등록", exact: true }).first().click();
+  await page.getByRole("button", { name: "직접 입력하기" }).click();
+  await page.getByRole("textbox", { name: "기업명", exact: true }).fill("테스트 기업");
+  await page.getByRole("textbox", { name: "직무", exact: true }).fill("프론트엔드 개발자");
+  await page.getByLabel("마감 상태").selectOption("scheduled");
+  await page.getByLabel("마감일", { exact: true }).fill("2026-11-30");
+  await page.getByRole("textbox", { name: "원본 공고 URL" }).fill("https://example.com/jobs/123");
+  await page.getByRole("button", { name: "확인 후 등록" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".calendar-event")).toContainText("테스트 기업");
+  await page.reload(); await expect(page.getByRole("button", { name: /모든 공고/ })).toContainText("1");
+  await page.getByRole("button", { name: /모든 공고/ }).click();
+  await page.locator(".job-row").filter({ hasText: "테스트 기업" }).click();
+  await expect(page.getByRole("dialog")).toContainText("미기재");
+  await expect(page.getByRole("link", { name: /원본 공고 열기/ })).toHaveAttribute("href", "https://example.com/jobs/123");
+  await page.getByRole("button", { name: "공고 수정" }).click();
+  await page.getByRole("textbox", { name: "직무", exact: true }).fill("수정된 직무");
+  await page.getByRole("button", { name: "수정 내용 저장" }).click();
+  await page.getByRole("button", { name: /모든 공고/ }).click();
+  await expect(page.locator(".job-row")).toContainText("수정된 직무");
+  await page.getByRole("button", { name: "공고 등록", exact: true }).first().click();
+  await page.getByLabel("채용 공고 URL").fill("https://example.com/jobs/123/?utm_source=test#section");
+  await page.getByRole("button", { name: "공고 분석하기" }).click();
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("이미 등록");
+  await page.getByRole("button", { name: "닫기", exact: true }).click();
+  await page.locator(".job-row").click();
+  await page.getByRole("button", { name: "삭제", exact: true }).click();
+  await page.getByRole("button", { name: "삭제 확인" }).click();
+  await expect(page.locator(".job-row")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+test("unsafe URL displays an error and still allows manual entry", async ({ page }) => {
+  await page.goto("/"); await page.getByRole("button", { name: "공고 등록", exact: true }).first().click();
+  await page.getByLabel("채용 공고 URL").fill("http://127.0.0.1:3000");
+  await page.getByRole("button", { name: "공고 분석하기" }).click();
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("공개된 웹사이트");
+  await page.getByRole("button", { name: "직접 입력하기" }).click();
+  await expect(page.getByRole("textbox", { name: "기업명", exact: true })).toBeVisible();
+});
+test("mobile layout fits the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto("/");
+  await expect(page.locator(".calendar-grid")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "test-results/mobile.png", fullPage: true });
+});
+test("desktop calendar renders without seeded demo data", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1050 }); await page.goto("/");
+  await expect(page.locator(".calendar-cell")).toHaveCount(42);
+  await expect(page.locator(".calendar-event")).toHaveCount(0);
+  await page.screenshot({ path: "test-results/desktop.png", fullPage: true });
+});
+test("API rejects malformed and cross-origin requests", async ({ request }) => {
+  expect((await request.post("/api/analyze", { data: { url: "file:///etc/passwd" } })).status()).toBe(400);
+  expect((await request.post("/api/analyze", { data: {}, headers: { origin: "https://other.example.com" } })).status()).toBe(403);
+});
