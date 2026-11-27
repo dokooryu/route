@@ -74,7 +74,7 @@ export function Dashboard() {
   function exportData() {
     try {
       const blob = new Blob([JSON.stringify({ version: 1, jobs, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
-      const href = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = href; a.download = `deadline-note-${today}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
+      const href = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = href; a.download = `ROUTE-${today}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
     } catch { setToast("내보내기에 실패했습니다. 브라우저 권한을 확인해 주세요."); }
   }
   const filtered = jobs.filter(j => `${j.company} ${j.position}`.toLowerCase().includes(query.toLowerCase()));

@@ -42,7 +42,7 @@ test("keyboard focus reveals desktop navigation and Escape collapses it without 
   await page.goto("/");
   await page.mouse.move(600, 160);
   const panel = sidebar(page);
-  const home = panel.getByRole("link", { name: "마감노트 홈", exact: true });
+  const home = panel.getByRole("link", { name: "ROUTE 홈", exact: true });
   await home.focus();
   await expect(panel).toHaveAttribute("data-expanded", "true");
   await page.keyboard.press("Escape");

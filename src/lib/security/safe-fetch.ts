@@ -67,7 +67,7 @@ function getHop(url: URL, selected: ResolvedAddress, signal: AbortSignal, expect
     const req = send(url, {
       method: "GET", agent: false, lookup: pinnedLookup(selected), family: selected.family,
       signal, maxHeaderSize: 32 * 1024,
-      headers: { "User-Agent": "DeadlineNote/0.1 (job posting metadata reader)",
+      headers: { "User-Agent": "ROUTE/0.1 (job posting metadata reader)",
                 // Kia requires explicit literal-null markers even for its public, signed-out client.
         // These constants are not account credentials; never forward caller tokens or cookies.
         ...(profile === "kia" && url.origin === "https://career.kia.com"

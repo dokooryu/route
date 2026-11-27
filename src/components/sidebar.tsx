@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { CalendarDays, Clock3, FolderOpen, GitCompareArrows, X } from "lucide-react";
 export type View = "calendar" | "all" | "pending" | "compare";
@@ -109,7 +110,7 @@ export function Sidebar({ view, onNavigate, jobCount, pendingCount, mobileOpen, 
           setFocused(false); setDismissed(false); skipHomeFocus.current = false;
         }
       }}>
-      <div className="sidebar-header"><a className="brand" ref={homeRef} href="/" aria-label="마감노트 홈"><span className="brand-mark"><CalendarDays size={22}/></span><span className="brand-name">마감노트</span></a><button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => onMobileChange(false)}><X size={20}/></button></div>
+      <div className="sidebar-header"><a className="brand" ref={homeRef} href="/" aria-label="ROUTE 홈"><span className="brand-mark"><Image className="brand-logo" src="/route-logo.png" alt="" width={1261} height={1247} sizes="56px" loading="eager"/></span><span className="brand-name">ROUTE</span></a><button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => onMobileChange(false)}><X size={20}/></button></div>
       <div className="workspace-label">지원 관리</div>
       <nav id="main-navigation" aria-label="주 메뉴">{items.map(item => <button key={item.id} className={view === item.id ? "active" : ""} aria-label={item.label} aria-current={view === item.id ? "page" : undefined} title={!expanded ? item.label : undefined} onClick={() => navigate(item.id)}><item.icon size={19}/><span className="nav-label">{item.label}</span>{item.count !== undefined && <span className="nav-count">{item.count}</span>}</button>)}</nav>
     </aside>
