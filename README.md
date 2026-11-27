@@ -1,12 +1,13 @@
 # ROUTE · 채용 지원 캘린더 MVP
 
-실제 공고 URL을 서버에서 가져와 기업명·직무·마감 정보를 추출하고, 사용자가 확인·수정한 뒤 월간 캘린더에 등록하는 Next.js 앱입니다. 선택한 공고의 지원 조합을 Branch & Bound로 비교할 수 있습니다. 외부 AI API와 Google Calendar는 사용하지 않습니다. 앱은 샘플 데이터 없이 시작합니다.
+실제 공고 URL을 서버에서 가져와 기업명·직무·마감 정보를 추출하고, 사용자가 확인·수정한 뒤 월간 캘린더에 등록하는 Next.js 앱입니다. 선택한 공고의 지원 조합은 Python의 Branch & Bound로 비교합니다. 외부 AI API와 Google Calendar는 사용하지 않습니다. 앱은 샘플 데이터 없이 시작합니다.
 
 ## 실행
 
-Node.js 22.12 이상과 npm이 필요합니다. 검증 환경은 Windows / Node.js 24.12.0입니다.
+Node.js 22.12 이상, npm, Python 3.11 이상이 필요합니다. Python 최적화는 표준 라이브러리만 사용하므로 pip 설치나 별도 Python 서버 실행은 필요하지 않습니다. 검증 환경은 Windows / Node.js 24.12.0 / Python 3.13.9입니다.
 
 ```powershell
+python --version
 npm ci
 npm run dev
 ```
@@ -16,6 +17,7 @@ npm run dev
 ```powershell
 npm run typecheck
 npm run test
+npm run test:python
 npm run build
 npm run start
 ```
@@ -44,6 +46,7 @@ src/
     globals.css              Tailwind CSS 4 및 반응형 스타일
     error.tsx                화면 오류 복구
     api/analyze/route.ts     POST 분석 API (Node.js runtime)
+    api/optimize/route.ts    POST Python 최적화 API (Node.js runtime)
   components/
     dashboard.tsx            화면 상태·조회·저장소 연결
     calendar.tsx             월간 42칸 캘린더
@@ -67,8 +70,16 @@ src/
     security/
       safe-fetch.ts          공개 주소 검사·DNS 고정·제한된 수집
       errors.ts              외부에 표시 가능한 오류
+    optimization/
+      types.ts               UI/API/Python JSON 계약
+      input.ts               계산 요청 검증
+      python-runner.ts       Python 실행·취소·시간/용량/동시 실행 제한
+      groups.ts              비교 대상 날짜 필터·그룹 제안
     storage/
       job-repository.ts      저장 인터페이스와 localStorage 어댑터
+python/
+  optimizer.py              실제 B&B 계산기와 JSON 입출력 진입점
+  test_optimizer.py         Python 전수 탐색·경계값·CLI 테스트
 tests/
   extraction.test.ts         구조화 데이터·HTML·모호한 마감·안전한 텍스트
   security.test.ts           SSRF·리디렉션·응답 크기·압축 제한
@@ -287,8 +298,25 @@ Remove-Item Env:PLAYWRIGHT_BASE_URL,Env:LIVE_KIA_E2E
 5. **비교하기**를 눌러야 공고별 입력을 저장하고 B&B를 실행합니다. 자동 선택·입력 변경으로는 계산하지 않습니다. 마감 미확정·상시채용 공고는 먼저 마감일을 확인해야 합니다.
 6. 비교 대상 전체, 추천 조합과 총점·총 준비 시간, 제외 사유, 각 마감까지의 누적 가용 시간과 필요 시간을 확인합니다. 결과는 전체 저장 공고가 아닌 **비교 대상 내 최적해**입니다. 공고·선택·입력을 변경하면 이전 결과에 재계산 안내를 표시합니다.
 
-계산은 `src/lib/optimization/solver.ts`, 선택 제안은 `groups.ts`, 작업자는 `worker.ts`, UI는 `src/components/optimization/`에 분리했습니다. 별도 Web Worker에서 지원/제외로 분기하고, 최종 마감의 가용 시간 제약으로 완화한 분수 배낭 상한으로 가지치기합니다. 각 포함 분기에서 마감일 순 누적 제약을 모두 검사하며, 점수·밀도 정렬은 탐색 순서와 상한 계산에만 사용합니다. 점수 합계가 같은 경우 총 준비 시간이 짧은 조합, 이어 공고 ID 순으로 결정합니다. 탐색 노드 1,000,000개 또는 UI 작업 시간 20초를 넘으면 부분 결과를 최적해로 반환하지 않고 대상을 줄이도록 안내합니다. 한 번에 최대 200개를 입력할 수 있습니다.
+실제 B&B 계산은 `python/optimizer.py`의 `optimize_jobs()`에 있습니다. UI는 `src/components/optimization/`, 날짜 필터·그룹 제안은 `src/lib/optimization/groups.ts`, API는 `src/app/api/optimize/route.ts`, 프로세스 연결은 `src/lib/optimization/python-runner.ts`로 분리했습니다. 사용자가 비교하기를 누르면 브라우저가 선택한 공고와 가용 시간을 `POST /api/optimize`로 보내고, Next.js가 별도 Python 프로세스에 JSON을 전달해 결과를 받습니다. 기존 TypeScript 계산기는 `tests/reference/legacy-typescript-optimizer.ts`에 회귀 검증용으로만 남겨 두었고 실제 앱 계산에 사용하지 않습니다.
+
+Python 계산기는 지원/제외로 분기하고, 최종 마감의 가용 시간 제약으로 완화한 분수 배낭 상한으로 가지치기합니다. 각 포함 분기에서 마감일 순 누적 제약을 모두 검사하며, 점수·밀도 정렬은 탐색 순서와 상한 계산에만 사용합니다. 점수 합계가 같은 경우 총 준비 시간이 짧은 조합, 이어 공고 ID 순으로 결정합니다. 탐색 노드 1,000,000개 또는 프로세스 실행 20초를 넘으면 부분 결과를 최적해로 반환하지 않고 오류를 표시합니다. 브라우저 요청은 최대 25초 후 취소됩니다. 한 번에 2~200개를 비교하며, Node 프로세스당 동시 Python 계산은 최대 2개입니다. 입력과 출력은 각각 512KiB로 제한하고 취소·시간 초과 시 Python 프로세스를 종료합니다.
 
 시간 기준은 Asia/Seoul입니다. 준비 작업을 여러 날에 나누어 할 수 있고 하루 가용 시간을 마감 전 원하는 시각에 사용할 수 있는 모델입니다. 오늘은 현재부터 실제로 남은 시간과 사용자 입력 중 작은 값을, 이후 각 날은 하루 한도를 사용하되 마감 당일에는 마감 시각까지 가능한 시간을 상한으로 둡니다. 특정 근무·수면 시간대는 모델링하지 않습니다. **마감 시간 null인 공고는 당일 가용 시간을 제외하고 전날까지 준비**하는 보수적 정책이며, 저장된 마감 시간을 추측하거나 변경하지 않습니다. 계산 결과는 표시된 계산 시각 기준입니다.
 
-`tests/optimization.test.ts`는 그리디 반례, 누적 마감 제약, 시간대와 분 단위 경계, 동점·가지치기·한도 처리 및 생성한 입력의 모든 부분집합 탐색 결과와의 대조를 포함합니다. `optimization-groups.test.ts`는 필터·그룹 경계와 연쇄 그룹 확장 방지를, `storage.test.ts`는 기존 데이터 호환·비교 입력의 원자적 저장을, `tests/e2e/optimization.spec.ts`는 실제 브라우저 선택·계산·수정·모바일 흐름을 검증합니다.
+`python/test_optimizer.py`는 Python 계산을 독립 전수 탐색 결과와 대조합니다. `tests/optimization.test.ts`는 실제 Python 프로세스의 결과를 기존 TypeScript 참조 및 별도 전수 탐색 최적해와 비교합니다. `tests/python-runner.test.ts`는 프로세스 수명·취소·시간/용량 제한·미설치·잘못된 응답을, `tests/optimization-api.test.ts`는 API 입력·Origin·오류 처리를 검증합니다. 기존 그룹·저장소 테스트도 유지하며, 브라우저 테스트는 비교 버튼 전 호출 없음·실제 Python API 응답·오류 후 재시도·모바일 흐름을 확인합니다.
+### Python 실행 환경
+
+기본적으로 Windows에서는 `python` 다음 `py -3`, 다른 운영체제에서는 `python3` 다음 `python`을 찾습니다. 별도의 가상환경이나 특정 실행 파일을 사용한다면 Next.js 서버를 시작하기 전에 `PYTHON_EXECUTABLE`을 설정하세요. 실행 파일 경로 전체를 값으로 넣으며 명령 인자는 넣지 않습니다.
+
+```powershell
+$env:PYTHON_EXECUTABLE = 'C:\Python313\python.exe'
+npm run dev
+```
+
+이 설정은 선택 사항입니다. Python이 PATH에서 정상 실행되면 `npm run dev`만 사용하면 됩니다. Python이 없으면 비교 화면에 설치 안내가 표시되며 입력값은 유지됩니다. URL 분석·캘린더 저장은 계속 사용할 수 있습니다. 배포 환경에서도 Python 실행 파일과 `python/optimizer.py`가 필요합니다. Next.js의 `/api/optimize` 출력 추적에는 해당 스크립트를 포함했습니다.
+
+```powershell
+npm run test:python
+npm run test -- tests/optimization.test.ts tests/optimization-api.test.ts tests/python-runner.test.ts
+```

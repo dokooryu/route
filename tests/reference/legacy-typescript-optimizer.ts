@@ -1,3 +1,4 @@
+// Historical TypeScript oracle for migration regression tests only. Production calculations run in Python.
 import { isDate, isTime, seoulToday } from "@/lib/dates";
 
 export interface OptimizeCandidate {

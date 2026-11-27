@@ -19,11 +19,18 @@ async function seed(page: Page, jobs: Job[]) {
   await expect(page.locator(".calendar-cell")).toHaveCount(42);
 }
 const choice = (page: Page, company: string) => page.getByRole("checkbox", { name: `${company} 개발자 비교 선택`, exact: true });
+function observeCalculations(page: Page) {
+  let count = 0;
+  page.on("request", request => { if (request.url().endsWith("/api/optimize") && request.method() === "POST") count++; });
+  return () => count;
+}
+const optimizationResponse = (page: Page) => page.waitForResponse(response => response.url().endsWith("/api/optimize") && response.request().method() === "POST");
 
 test("calendar and list share selections; explicit comparison persists missing inputs and marks changed results stale", async ({ page }) => {
+  const calculationCount = observeCalculations(page);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await seed(page, [job("a", "단독기업", undefined, 6, 11), job("b", "조합기업B"), job("c", "조합기업C", undefined, null, null)]);
+  await seed(page, [job("a", "단독기업", undefined, 6, 11), job("b", "조합기업B"), job("c", "조합기업C", undefined, null, null), job("ignored", "비교하지않은기업", "2026-11-03", 1, 1000)]);
   // A score-sorted choice takes A (11); exact optimization must take B+C (12).
   await page.locator(".calendar-card").getByRole("checkbox", { name: "단독기업 개발자 비교 선택", exact: true }).check();
   await page.locator(".calendar-card").getByRole("checkbox", { name: "조합기업B 개발자 비교 선택", exact: true }).check();
@@ -42,11 +49,21 @@ test("calendar and list share selections; explicit comparison persists missing i
     await expect(page.locator(".comparison-workspace").getByRole("alert")).toContainText(/준비 시간|점수/);
   } else await expect(run).toBeDisabled();
   await expect(page.getByRole("region", { name: "비교 결과", exact: true })).toHaveCount(0);
+  expect(calculationCount()).toBe(0); // Missing inputs never reach the calculation API.
   await page.getByLabel("조합기업C 준비 시간", { exact: true }).fill("3");
   await page.getByLabel("조합기업C 우선순위 점수", { exact: true }).fill("6");
   await page.getByLabel("하루 가용 시간", { exact: true }).fill("6");
   await page.getByLabel("오늘 남은 시간", { exact: true }).fill("6");
+  expect(calculationCount()).toBe(0);
+  const firstCalculation = optimizationResponse(page);
   await run.click();
+  const firstResponse = await firstCalculation;
+  expect(firstResponse.status()).toBe(200);
+  expect((await firstResponse.json()).result).toMatchObject({ totalScore: 12, totalHours: 6 });
+  const sent = firstResponse.request().postDataJSON();
+  expect(sent.candidates.map((candidate: { id: string }) => candidate.id).sort()).toEqual(["a", "b", "c"]);
+  expect(sent.options.now).toBe(NOW);
+  expect(calculationCount()).toBe(1);
   const result = page.getByRole("region", { name: "비교 결과", exact: true });
   await expect(result).toBeVisible();
   await expect(result).toContainText("비교 대상 내 최적해");
@@ -60,7 +77,11 @@ test("calendar and list share selections; explicit comparison persists missing i
   await page.getByLabel("조합기업B 우선순위 점수", { exact: true }).fill("9");
   await expect(page.getByRole("status").filter({ hasText: "이전 계산 결과입니다." })).toBeVisible();
   await expect(result).toContainText(/12\s*점/); // Editing never starts another calculation.
+  expect(calculationCount()).toBe(1);
+  const secondCalculation = optimizationResponse(page);
   await run.click();
+  expect((await secondCalculation).status()).toBe(200);
+  expect(calculationCount()).toBe(2);
   await expect(result).toContainText(/15\s*점/);
   await expect(page.getByRole("status").filter({ hasText: "이전 계산 결과입니다." })).toHaveCount(0);
   await page.reload();
@@ -75,6 +96,7 @@ test("calendar and list share selections; explicit comparison persists missing i
 });
 
 test("automatic deadline filters and nearby groups only suggest comparison candidates", async ({ page }) => {
+  const calculationCount = observeCalculations(page);
   await seed(page, [job("a", "같은마감A", "2026-11-01"), job("b", "같은마감B", "2026-11-01"),
     job("c", "다음날기업", "2026-11-02"), job("d", "D4기업", "2026-11-04"), job("d2", "D4동료기업", "2026-11-04"), job("e", "D10기업", "2026-11-10"), job("e2", "D10동료기업", "2026-11-10"),
     { ...job("rolling", "상시기업"), deadlineStatus: "rolling", deadlineDate: null, deadlineTime: null }]);
@@ -119,9 +141,11 @@ test("automatic deadline filters and nearby groups only suggest comparison candi
   await expect(groups.filter({ hasText: "같은마감A" })).toContainText("D4기업");
   await expect(groups.filter({ hasText: "같은마감A" })).not.toContainText("D10기업");
   await expect(page.getByRole("region", { name: "비교 결과", exact: true })).toHaveCount(0);
+  expect(calculationCount()).toBe(0);
 });
 
 test("comparison input and results fit a mobile viewport", async ({ page }) => {
+  const calculationCount = observeCalculations(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await seed(page, [job("a", "긴이름의테스트기업A"), job("b", "긴이름의테스트기업B")]);
   await page.getByRole("button", { name: "메뉴 열기", exact: true }).click();
@@ -131,8 +155,44 @@ test("comparison input and results fit a mobile viewport", async ({ page }) => {
   await page.getByRole("button", { name: "선택한 공고 비교하기", exact: true }).click();
   await page.getByLabel("하루 가용 시간", { exact: true }).fill("6");
   await page.getByLabel("오늘 남은 시간", { exact: true }).fill("6");
+  expect(calculationCount()).toBe(0);
+  const completed = optimizationResponse(page);
   await page.getByRole("button", { name: "비교하기", exact: true }).click();
+  const response = await completed;
+  expect(response.status()).toBe(200);
+  expect((await response.json()).result.totalScore).toBe(12);
+  expect(calculationCount()).toBe(1);
   await expect(page.getByRole("region", { name: "비교 결과", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: "test-results/optimization-mobile.png", fullPage: true });
+});
+test("Python API failure preserves comparison inputs and allows a successful retry", async ({ page }) => {
+  const calculationCount = observeCalculations(page);
+  const unavailable = "Python 실행 환경을 찾을 수 없습니다. Python 설치 경로를 확인해 주세요.";
+  await page.route("**/api/optimize", route => route.fulfill({ status: 503, json: { error: { code: "PYTHON_UNAVAILABLE", message: unavailable } } }));
+  await seed(page, [job("a", "재시도기업A"), job("b", "재시도기업B")]);
+  await page.getByRole("button", { name: /모든 공고/ }).click();
+  await choice(page, "재시도기업A").check();
+  await choice(page, "재시도기업B").check();
+  await page.getByRole("button", { name: "선택한 공고 비교하기", exact: true }).click();
+  await page.getByLabel("하루 가용 시간", { exact: true }).fill("6");
+  await page.getByLabel("오늘 남은 시간", { exact: true }).fill("6");
+  const run = page.getByRole("button", { name: "비교하기", exact: true });
+  await run.click();
+  await expect(page.locator(".comparison-workspace").getByRole("alert")).toContainText(unavailable);
+  await expect(run).toBeEnabled();
+  await expect(page.getByLabel("재시도기업A 준비 시간", { exact: true })).toHaveValue("3");
+  await expect(page.getByLabel("재시도기업B 우선순위 점수", { exact: true })).toHaveValue("6");
+  await expect(page.getByLabel("하루 가용 시간", { exact: true })).toHaveValue("6");
+  await expect(page.getByLabel("오늘 남은 시간", { exact: true })).toHaveValue("6");
+  await expect(page.getByRole("region", { name: "비교 결과", exact: true })).toHaveCount(0);
+  expect(calculationCount()).toBe(1);
+  await page.unroute("**/api/optimize");
+  const retry = optimizationResponse(page);
+  await run.click();
+  const response = await retry;
+  expect(response.status()).toBe(200);
+  expect((await response.json()).result.totalScore).toBe(12);
+  await expect(page.getByRole("region", { name: "비교 결과", exact: true })).toContainText(/12\s*점/);
+  expect(calculationCount()).toBe(2);
 });

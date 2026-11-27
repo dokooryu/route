@@ -8,6 +8,7 @@
         "start": "next start --hostname 127.0.0.1",
         "typecheck": "tsc --noEmit --incremental false",
         "test": "vitest run",
+        "test:python": "node scripts/test-python.mjs",
         "test:watch": "vitest",
         "test:e2e": "playwright test",
         "prepare:ocr": "node scripts/prepare-ocr.mjs",

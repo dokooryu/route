@@ -10,3 +10,7 @@ test-results/
 
 .ocr-data/
 *.traineddata
+
+__pycache__/
+*.py[cod]
+.venv/

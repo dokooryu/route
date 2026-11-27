@@ -1,6 +1,6 @@
 import type { Job } from "@/lib/model";
 import { daysUntil, seoulToday } from "@/lib/dates";
-import type { OptimizationResult } from "@/lib/optimization/solver";
+import type { OptimizationResult } from "@/lib/optimization/types";
 export interface ResultSnapshot { result: OptimizationResult; jobs: Job[]; calculatedAt: string; fingerprint: string }
 const hours = (value: number) => `${Number(value.toFixed(2))}시간`;
 const reasonLabels = {

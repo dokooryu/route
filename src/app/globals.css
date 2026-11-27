@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @theme inline { --font-sans: var(--font-pretendard), sans-serif; }
 :root {
-  --background: #ffffff; --surface: #ffffff; --surface-subtle: #f8faff;
+  --background: #ffffff;
   --ink: #202a40; --muted: #7d879b; --line: #e8ecf3;
   --accent: #4d6ef3; --accent-dark: #3f58d4; --accent-soft: #eff3ff;
-  --purple: #7860df; --gradient: linear-gradient(115deg, #4978f5 0%, #7560df 100%); --radius: 12px;
+  --gradient: linear-gradient(115deg, #4978f5 0%, #7560df 100%); --radius: 12px;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--ink); font-family: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 14px; line-height: 1.6; letter-spacing: -.2px; -webkit-font-smoothing: antialiased; }
@@ -267,7 +267,7 @@ main { max-width: 1720px; margin: 0 auto; padding: 30px 34px 28px; }
 }
 @media (max-width: 760px) {
   .app-shell { display: block; }
-  .topbar { height: 43px; padding-inline: 18px; font-size: 10px; }
+  .topbar { padding-inline: 18px; font-size: 10px; }
   .topbar-meta { gap: 13px; }
   .topbar-date { font-size: 9px; }
   main { padding: 24px 16px; }
@@ -444,5 +444,4 @@ main { max-width: 1720px; margin: 0 auto; padding: 30px 34px 28px; }
   .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 29; background: #26355435; backdrop-filter: blur(2px); cursor: default; }
   .topbar { height: 50px; }
   .topbar-title { gap: 6px; }
-  .toast { left: 50%; }
 }

@@ -5,7 +5,7 @@ import type { Job } from "@/lib/model";
 import { statusLabels } from "@/lib/model";
 import { daysUntil } from "@/lib/dates";
 import { filterClosingJobs, groupNearbyDeadlines } from "@/lib/optimization/groups";
-import type { OptimizationResult, OptimizeCandidate } from "@/lib/optimization/solver";
+import type { OptimizationResult, OptimizeCandidate } from "@/lib/optimization/types";
 import { validatePreparation } from "@/lib/validation";
 import type { PreparationInput } from "@/lib/storage/job-repository";
 import { ComparisonResults, type ResultSnapshot } from "./comparison-results";
@@ -35,9 +35,9 @@ export function Comparison({ jobs, selectedIds, today, onSelection, onSavePrepar
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [snapshot, setSnapshot] = useState<ResultSnapshot | null>(null);
-  const workerRef = useRef<Worker | null>(null);
+  const requestRef = useRef<AbortController | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { workerRef.current?.terminate(); if (timeoutRef.current) clearTimeout(timeoutRef.current); }, []);
+  useEffect(() => () => { requestRef.current?.abort(); if (timeoutRef.current) clearTimeout(timeoutRef.current); }, []);
   const chosen = jobs.filter(job => selectedIds.includes(job.id));
   const closing = filterClosingJobs(jobs, today, within);
   // Group suggestions are independent of the D-day filter and never run the solver.
@@ -73,18 +73,27 @@ export function Comparison({ jobs, selectedIds, today, onSelection, onSavePrepar
       const calculatedAt = new Date().toISOString();
       const nextFingerprint = fingerprint(savedJobs, selectedIds, cleanEntries, daily, remaining, today);
       const candidates: OptimizeCandidate[] = comparedJobs.map(job => ({ id: job.id, company: job.company, position: job.position, deadlineDate: job.deadlineDate!, deadlineTime: job.deadlineTime, estimatedHours: job.estimatedHours!, priorityScore: job.priorityScore! }));
-      const result = await new Promise<OptimizationResult>((resolve, reject) => {
-        const worker = new Worker(new URL("../../lib/optimization/worker.ts", import.meta.url), { type: "module" });
-        workerRef.current = worker;
-        const finish = () => { worker.terminate(); workerRef.current = null; if (timeoutRef.current) clearTimeout(timeoutRef.current); timeoutRef.current = null; };
-        worker.onmessage = (message: MessageEvent<{ result?: OptimizationResult; error?: string }>) => {
-          finish();
-          if (message.data.result) resolve(message.data.result); else reject(new Error(message.data.error ?? "비교 계산에 실패했습니다."));
-        };
-        worker.onerror = () => { finish(); reject(new Error("계산 작업자를 실행할 수 없습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.")); };
-        timeoutRef.current = setTimeout(() => { finish(); reject(new Error("정확한 계산의 제한 시간을 초과했습니다. 비교 대상을 줄여 다시 시도해 주세요.")); }, 20_000);
-        worker.postMessage({ candidates, options: { now: calculatedAt, dailyAvailableHours: Number(daily), todayRemainingHours: Number(remaining) } });
-      });
+      const controller = new AbortController();
+      requestRef.current = controller;
+      timeoutRef.current = setTimeout(() => controller.abort(), 25_000);
+      let result: OptimizationResult;
+      try {
+        const response = await fetch("/api/optimize", {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+          body: JSON.stringify({ candidates, options: { now: calculatedAt, dailyAvailableHours: Number(daily), todayRemainingHours: Number(remaining) } }),
+        });
+        const payload = await response.json() as { result?: OptimizationResult; error?: { message?: string } };
+        if (!response.ok) throw new Error(payload.error?.message ?? "비교 계산에 실패했습니다. 다시 시도해 주세요.");
+        if (!payload.result) throw new Error("계산 결과 형식을 확인하지 못했습니다. 다시 시도해 주세요.");
+        result = payload.result;
+      } catch (cause) {
+        if (cause instanceof Error && cause.name === "AbortError") throw new Error("계산 요청이 취소되었거나 제한 시간을 초과했습니다. 비교 대상을 줄여 다시 시도해 주세요.");
+        if (cause instanceof TypeError) throw new Error("계산 서버에 연결할 수 없습니다. 서버 실행 상태를 확인해 주세요.");
+        throw cause;
+      } finally {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        timeoutRef.current = null; requestRef.current = null;
+      }
       setSnapshot({ result, jobs: comparedJobs, calculatedAt, fingerprint: nextFingerprint });
     } catch (cause) { setError(cause instanceof Error ? cause.message : "비교에 실패했습니다."); }
     finally { setBusy(false); }
