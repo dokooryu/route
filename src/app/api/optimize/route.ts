@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requestOrigin } from "@/lib/security/request-origin";
 import { OptimizationInputError, validateOptimizationInput } from "@/lib/optimization/input";
 import { PythonOptimizerError, runPythonOptimizer } from "@/lib/optimization/python-runner";
 export const runtime = "nodejs";
@@ -28,10 +29,8 @@ async function readInput(request: Request): Promise<unknown> {
 }
 export async function POST(request: Request) {
   try {
-    const requestUrl = new URL(request.url);
-    const requestHost = request.headers.get("host") ?? requestUrl.host;
     const origin = request.headers.get("origin");
-    if (origin && origin !== `${requestUrl.protocol}//${requestHost}`) throw new PythonOptimizerError("ORIGIN", "다른 사이트의 계산 요청은 허용되지 않습니다.", 403);
+    if (origin && origin !== requestOrigin(request)) throw new PythonOptimizerError("ORIGIN", "다른 사이트의 계산 요청은 허용되지 않습니다.", 403);
     if (request.signal.aborted) throw new PythonOptimizerError("REQUEST_ABORTED", "비교 요청이 취소되었습니다.", 499);
     const input = validateOptimizationInput(await readInput(request));
     const result = await runPythonOptimizer(input, request.signal);

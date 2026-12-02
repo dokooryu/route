@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { requestOrigin } from "@/lib/security/request-origin";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 function finish(request: Request, success: boolean) {
-  const destination = new URL("/", request.url);
+  const destination = new URL("/", requestOrigin(request));
   if (!success) destination.searchParams.set("auth_error", "confirmation");
   const response = NextResponse.redirect(destination);
   response.headers.set("Cache-Control", "private, no-cache, no-store, must-revalidate, max-age=0");

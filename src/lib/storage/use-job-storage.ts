@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import type { SupabaseConfig } from "../supabase/config";
 import type { Job, JobDraft } from "../model";
 import { normalizeSourceUrl } from "../url";
 import { createClient, isSupabaseConfigured } from "../supabase/client";
@@ -9,7 +10,7 @@ import { SupabaseJobRepository } from "./supabase-job-repository";
 
 interface Context { repository: JobRepository; userId: string | null; epoch: number }
 const changedAccount = () => new Error("로그인 계정이 변경되었습니다. 다시 시도해 주세요.");
-export function useJobStorage() {
+export function useJobStorage(supabaseConfig: SupabaseConfig | null) {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -24,7 +25,7 @@ export function useJobStorage() {
   const generation = useRef(0);
   const request = useRef(0);
   const mounted = useRef(false);
-  const configured = isSupabaseConfigured();
+  const configured = isSupabaseConfigured(supabaseConfig);
 
   const reload = useCallback(async () => {
     const current = context.current;
@@ -59,7 +60,7 @@ export function useJobStorage() {
       }
       const epoch = ++generation.current;
       context.current = { epoch, userId: nextUser?.id ?? null,
-        repository: nextUser ? new SupabaseJobRepository(createClient(), nextUser.id) : local };
+        repository: nextUser ? new SupabaseJobRepository(createClient(supabaseConfig), nextUser.id) : local };
       request.current++;
       setJobs([]); setStorageError(""); setReady(false); setUser(nextUser);
       setAccountBusy(false); setSourceKey(epoch); setAuthReady(true);
@@ -74,7 +75,7 @@ export function useJobStorage() {
     window.addEventListener("focus", onFocus);
     let unsubscribe = () => {};
     if (configured) {
-      const client = createClient();
+      const client = createClient(supabaseConfig);
       const { data } = client.auth.onAuthStateChange((event, session) => {
         if (!live || event === "INITIAL_SESSION") return;
         authChanges++;
@@ -100,7 +101,7 @@ export function useJobStorage() {
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("focus", onFocus);
     };
-  }, [authAttempt, configured, reload]);
+  }, [authAttempt, configured, reload, supabaseConfig?.url, supabaseConfig?.publishableKey]);
 
   const getContext = () => {
     if (!context.current || !ready) throw new Error("공고를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.");
@@ -160,7 +161,7 @@ export function useJobStorage() {
     if (accountBusy) return;
     setAccountBusy(true);
     try {
-      const { error } = await createClient().auth.signOut({ scope: "local" });
+      const { error } = await createClient(supabaseConfig).auth.signOut({ scope: "local" });
       if (error) throw error;
     } catch { setAuthError("로그아웃하지 못했습니다. 연결을 확인하고 다시 시도해 주세요."); }
     finally { if (mounted.current) setAccountBusy(false); }

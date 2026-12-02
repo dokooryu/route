@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ createClient: vi.fn(), exchangeCodeForSession: vi.fn(), verifyOtp: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: mocks.createClient }));
 import { GET as callback } from "@/app/auth/callback/route";
@@ -48,5 +48,27 @@ describe("authentication redirects", () => {
   it("requires a confirmed session even when the provider returns no explicit error", async () => {
     mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: null });
     expect((await confirm(new Request(origin + "/auth/confirm?token_hash=a&type=signup"))).headers.get("location")).toBe(origin + "/?auth_error=confirmation");
+  });
+});
+
+describe("authentication behind an HTTPS reverse proxy", () => {
+  beforeEach(() => vi.stubEnv("APP_ORIGIN", "https://route.example"));
+  afterEach(() => vi.unstubAllEnvs());
+  it.each([
+    ["PKCE callback", callback, "/auth/callback?code=valid-code"],
+    ["email confirmation", confirm, "/auth/confirm?token_hash=valid-hash&type=email"],
+  ] as const)("returns %s to the fixed public HTTPS origin", async (_name, handler, path) => {
+    const response = await handler(new Request("http://internal:8080" + path + "&next=https://evil.example", {
+      headers: { host: "internal:8080", "x-forwarded-host": "evil.example", "x-forwarded-proto": "http" },
+    }));
+    expect(response.headers.get("location")).toBe("https://route.example/");
+    expect(response.headers.get("cache-control")).toContain("no-store");
+  });
+  it.each([
+    ["PKCE callback", callback, "/auth/callback"],
+    ["email confirmation", confirm, "/auth/confirm"],
+  ] as const)("keeps %s errors on the configured public origin", async (_name, handler, path) => {
+    const response = await handler(new Request("http://internal:8080" + path));
+    expect(response.headers.get("location")).toBe("https://route.example/?auth_error=confirmation");
   });
 });

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, ChevronRight, CircleAlert, Clock3, FolderOpen, GitCompareArrows, Menu, Infinity as InfinityIcon, LayoutGrid, Plus, Search, X } from "lucide-react";
 import type { Job, JobDraft } from "@/lib/model";
+import type { SupabaseConfig } from "@/lib/supabase/config";
 import { statusLabels } from "@/lib/model";
 import { dateLabel, daysUntil, seoulToday } from "@/lib/dates";
 import type { PreparationInput } from "@/lib/storage/job-repository";
@@ -21,8 +22,8 @@ function DeadlineBadge({ job, today }: { job: Job; today: string }) {
 function JobRow({ job, today, onClick, checked, onToggle }: { job: Job; today: string; onClick: () => void; checked: boolean; onToggle: () => void }) {
   return <div className={`selectable-job-row ${checked ? "is-selected" : ""}`}><input className="job-checkbox" type="checkbox" checked={checked} onChange={onToggle} aria-label={`${job.company} ${job.position} 비교 선택`}/><button className="job-row" onClick={onClick}><span className="company-avatar">{job.company.slice(0, 1)}</span><span className="job-row-text"><strong>{job.company}</strong><span>{job.position}</span></span><DeadlineBadge job={job} today={today}/><ChevronRight size={15}/></button></div>;
 }
-export function Dashboard() {
-  const storage = useJobStorage();
+export function Dashboard({ supabaseConfig }: { supabaseConfig: SupabaseConfig | null }) {
+  const storage = useJobStorage(supabaseConfig);
   const [callbackError, setCallbackError] = useState("");
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -32,10 +33,10 @@ export function Dashboard() {
       window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     }
   }, []);
-  return <DashboardWorkspace key={storage.sourceKey} storage={storage} callbackError={callbackError} clearCallbackError={() => setCallbackError("")}/>;
+  return <DashboardWorkspace key={storage.sourceKey} storage={storage} supabaseConfig={supabaseConfig} callbackError={callbackError} clearCallbackError={() => setCallbackError("")}/>;
 }
-function DashboardWorkspace({ storage, callbackError, clearCallbackError }: {
-  storage: JobStorage; callbackError: string; clearCallbackError: () => void;
+function DashboardWorkspace({ storage, supabaseConfig, callbackError, clearCallbackError }: {
+  storage: JobStorage; supabaseConfig: SupabaseConfig | null; callbackError: string; clearCallbackError: () => void;
 }) {
   const { jobs, ready, storageError, reload, user, authReady, accountBusy, configured } = storage;
   const [authOpen, setAuthOpen] = useState(false);
@@ -144,7 +145,7 @@ function DashboardWorkspace({ storage, callbackError, clearCallbackError }: {
           {ready && today && <div hidden={view !== "compare"}><Comparison jobs={jobs} selectedIds={selectedIds} today={today} onSelection={setSelectedIds} onSavePreparation={savePreparation} onEdit={job => setEditor({ job })}/></div>}
         </main>
       </div>
-      {authOpen && <AuthDialog onClose={() => setAuthOpen(false)}/>}
+      {authOpen && <AuthDialog supabaseConfig={supabaseConfig} onClose={() => setAuthOpen(false)}/>}
       {editor && <JobEditor job={editor.job} existing={jobs} onSave={save} onClose={() => setEditor(null)}/>}
       {detail && !editor && <JobDetail job={detail} onClose={() => setDetail(null)} onEdit={() => { setEditor({ job: detail }); setDetail(null); }} onDelete={() => remove(detail.id)}/>}
       {toast && <div className="toast" role="status"><Check size={17}/>{toast}<button aria-label="알림 닫기" onClick={() => setToast("")}><X size={15}/></button></div>}

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ fetchJobPage: vi.fn(), fetchPublicJson: vi.fn() }));
 vi.mock("@/lib/security/safe-fetch", () => mocks);
 import { POST } from "@/app/api/analyze/route";
@@ -43,4 +43,20 @@ it("allows the browser's same-origin Host when Next uses an internal localhost U
   const response = await POST(request({ url: "https://example.com/job" }, { host: "127.0.0.1:3000", origin: "http://127.0.0.1:3000" }));
   expect(response.status).toBe(200);
   expect(mocks.fetchJobPage).toHaveBeenCalledTimes(1);
+});
+describe("analysis API behind an HTTPS reverse proxy", () => {
+  beforeEach(() => vi.stubEnv("APP_ORIGIN", "https://route.example"));
+  afterEach(() => vi.unstubAllEnvs());
+  it("accepts the configured public HTTPS origin with an internal HTTP request URL", async () => {
+    const response = await POST(request({ url: "https://example.com/job" }, { host: "internal:8080", origin: "https://route.example" }));
+    expect(response.status).toBe(200);
+    expect(mocks.fetchJobPage).toHaveBeenCalledTimes(1);
+  });
+  it("rejects a spoofed forwarded host before fetching", async () => {
+    const response = await POST(request({ url: "https://example.com/job" }, {
+      host: "evil.example", origin: "https://evil.example", "x-forwarded-host": "evil.example", "x-forwarded-proto": "https",
+    }));
+    expect(response.status).toBe(403);
+    expect(mocks.fetchJobPage).not.toHaveBeenCalled();
+  });
 });

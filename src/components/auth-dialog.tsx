@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, CircleAlert, LoaderCircle, Mail } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import type { SupabaseConfig } from "@/lib/supabase/config";
 import { Modal } from "./modal";
 
 type Mode = "signin" | "signup";
@@ -27,8 +28,8 @@ function errorMessage(error: unknown): string {
   return "인증 요청을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.";
 }
 
-export function AuthDialog({ onClose, onAuthenticated }: {
-  onClose: () => void; onAuthenticated?: () => void;
+export function AuthDialog({ supabaseConfig, onClose, onAuthenticated }: {
+  supabaseConfig: SupabaseConfig | null; onClose: () => void; onAuthenticated?: () => void;
 }) {
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
@@ -54,7 +55,7 @@ export function AuthDialog({ onClose, onAuthenticated }: {
     }
     submitting.current = true; setBusy(true);
     try {
-      const client = createClient();
+      const client = createClient(supabaseConfig);
       if (mode === "signup") {
         const { data, error: authError } = await client.auth.signUp({
           email: email.trim(), password,

@@ -1,2 +1,8 @@
+import { connection } from "next/server";
 import { Dashboard } from "@/components/dashboard";
-export default function Home() { return <Dashboard/>; }
+import { getSupabaseConfig } from "@/lib/supabase/config";
+
+export default async function Home() {
+  await connection();
+  return <Dashboard supabaseConfig={getSupabaseConfig()}/>;
+}

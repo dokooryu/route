@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ runPythonOptimizer: vi.fn() }));
 vi.mock("@/lib/optimization/python-runner", async importOriginal => ({
   ...await importOriginal<typeof import("@/lib/optimization/python-runner")>(),
@@ -144,6 +144,22 @@ describe("Python optimization API", () => {
     const controller = new AbortController();
     controller.abort();
     expect((await POST(request(input(), {}, controller.signal))).status).toBe(499);
+    expect(mocks.runPythonOptimizer).not.toHaveBeenCalled();
+  });
+});
+describe("optimization API behind an HTTPS reverse proxy", () => {
+  beforeEach(() => vi.stubEnv("APP_ORIGIN", "https://route.example"));
+  afterEach(() => vi.unstubAllEnvs());
+  it("accepts the public HTTPS origin while Next receives internal HTTP", async () => {
+    const response = await POST(request(input(), { host: "internal:8080", origin: "https://route.example" }));
+    expect(response.status).toBe(200);
+    expect(mocks.runPythonOptimizer).toHaveBeenCalledTimes(1);
+  });
+  it("rejects forged forwarded origins before starting Python", async () => {
+    const response = await POST(request(input(), {
+      host: "evil.example", origin: "https://evil.example", "x-forwarded-host": "evil.example", "x-forwarded-proto": "https",
+    }));
+    expect(response.status).toBe(403);
     expect(mocks.runPythonOptimizer).not.toHaveBeenCalled();
   });
 });

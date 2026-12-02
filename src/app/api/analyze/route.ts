@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { analyzeJobUrl } from "@/lib/extraction/analyze";
 import { AppError } from "@/lib/security/errors";
+import { requestOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 export const maxDuration = 90;
@@ -29,11 +30,7 @@ export async function POST(request: Request) {
   let acquired = false;
   try {
     const origin = request.headers.get("origin");
-    // Next's internal request URL can use localhost even when the browser uses 127.0.0.1.
-    // Compare the origin with the incoming Host header, never an untrusted forwarded host.
-    const requestUrl = new URL(request.url);
-    const requestHost = request.headers.get("host") ?? requestUrl.host;
-    const expectedOrigin = `${requestUrl.protocol}//${requestHost}`;
+    const expectedOrigin = requestOrigin(request);
     if (origin && origin !== expectedOrigin) throw new AppError("ORIGIN", "다른 사이트의 분석 요청은 허용되지 않습니다.", 403);
     const input = await readInput(request);
     if (!input || typeof input !== "object" || !("url" in input) || typeof input.url !== "string" || !input.url.trim() || input.url.length > 2048) throw new AppError("INVALID_URL", "2,048자 이내의 공고 URL을 입력해 주세요.", 400);
