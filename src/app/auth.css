@@ -1,0 +1,10 @@
+.auth-tabs { display: flex; gap: 4px; margin-bottom: 24px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #f8faff; }
+.auth-tabs button { flex: 1; min-height: 37px; padding: 7px 12px; border-radius: 6px; color: #7d879b; font-size: 13px; }
+.auth-tabs button[aria-selected=true] { background: #fff; color: var(--accent-dark); box-shadow: 0 2px 7px #354c9410; font-weight: 650; }
+.auth-form .button { margin-top: 5px; }
+.auth-confirmation { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.auth-mail-icon { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(115deg, #edf3ff, #f0edff); color: #6b6bdd; }
+.auth-confirmation h3 { color: var(--ink); font-size: 16px; font-weight: 650; }
+.auth-confirmation p { margin-top: 8px; color: #7d879b; font-size: 12px; overflow-wrap: anywhere; }
+.auth-confirmation strong { color: #5e6c86; font-weight: 600; }
+.auth-confirmation .auth-hint { margin-top: 0; font-size: 11px; }

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./auth.css";
+@import "./account.css";
 @theme inline { --font-sans: var(--font-pretendard), sans-serif; }
 :root {
   --background: #ffffff;

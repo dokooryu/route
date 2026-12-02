@@ -1,0 +1,13 @@
+.account-controls { display: flex; align-items: center; gap: 9px; }
+.account-email { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #53617e; font-size: 12px; }
+.account-login { min-height: 32px; padding: 5px 13px; font-size: 12px; }
+.account-import { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 9px; color: #6b7a99; font-size: 12px; }
+.account-import .button { min-height: 34px; padding: 7px 12px; font-size: 12px; }
+@media (max-width: 760px) {
+  .topbar-meta { gap: 8px; }
+  .account-controls { gap: 5px; }
+  .account-email { max-width: 115px; font-size: 11px; }
+  .account-controls .text-button { font-size: 11px; }
+  .account-login { font-size: 11px; padding: 5px 10px; }
+}
+@media (max-width: 380px) { .account-email { max-width: 80px; } }

@@ -320,3 +320,29 @@ npm run dev
 npm run test:python
 npm run test -- tests/optimization.test.ts tests/optimization-api.test.ts tests/python-runner.test.ts
 ```
+## Supabase 로그인·계정별 저장
+
+`.env.local`에 프로젝트 Connect 화면의 URL과 Publishable key를 입력합니다. 이 파일은 Git에서 제외됩니다.
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_KEY
+```
+
+Supabase Authentication에서 이메일 로그인을 켜고 Site URL을 `http://127.0.0.1:3000`, Redirect URLs에 `http://127.0.0.1:3000/auth/callback`을 등록합니다. 배포할 때 배포 주소와 그 주소의 `/auth/callback`도 등록합니다. 개발 서버가 이미 실행 중이면 환경변수 적용을 위해 다시 시작합니다.
+
+로그인 전에는 기존 localStorage를 사용합니다. 로그인하면 해당 계정의 `public.jobs`를 사용하고, 로그아웃하면 이 브라우저의 공고로 돌아갑니다. 상단 **기존 공고 가져오기**를 누를 때만 브라우저 공고를 계정에 추가합니다. 정규화된 URL이 같은 공고는 건너뛰고 기존 계정 공고와 브라우저 원본을 보존합니다. 일부 저장 후 연결이 끊기면 재시도할 수 있습니다.
+
+새 Supabase 프로젝트는 **[초기 테이블·RLS SQL](supabase/migrations/202612020000_jobs.sql)**을 먼저 실행한 뒤 **[준비 시간·점수 일괄 저장 SQL](supabase/migrations/202612020001_job_preparation_rpc.sql)**을 실행합니다. 이미 `jobs` 테이블과 소유자 RLS 정책을 생성한 현재 프로젝트는 일괄 저장 SQL(`001`)만 실행하면 됩니다. 이 함수는 로그인한 사용자 권한과 RLS를 그대로 사용하며, 비교 대상 전체의 수정 시각을 검증하고 원자적으로 저장합니다. 아직 실행하지 않았으면 공고 CRUD는 가능하지만 클라우드 공고 비교 시 추가 SQL 안내가 표시됩니다.
+
+이메일 확인이 켜져 있으면 회원가입 후 확인 링크를 누릅니다. 기본 PKCE 방식은 가입을 시작한 브라우저에서 링크를 여는 것이 좋습니다. 다른 브라우저에서도 확인하려면 Supabase 확인메일 템플릿의 링크를 `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`로 설정할 수 있습니다. 기본 메일 발송 서비스의 수신자·횟수 제한에 걸리면 실제 서비스 운영 전에 SMTP를 설정합니다.
+
+연결 정보만 읽기 전용으로 확인하려면 다음 명령을 사용합니다. 키나 사용자 데이터는 출력하지 않으며, 회원가입·메일 발송·공고 쓰기는 하지 않습니다.
+
+```powershell
+node scripts/check-supabase.mjs
+```
+
+실제 계정으로 로그인한 후 공고 등록·수정·삭제, 새로고침, 로그아웃, 다른 계정의 공고 비노출을 확인합니다. 자동 브라우저 인증 테스트는 더미 Supabase URL·키와 모의 응답을 사용하여 실제 프로젝트에 쓰지 않습니다.
+
+주요 구현: `src/lib/supabase/`(클라이언트·세션), `src/proxy.ts`(쿠키 갱신), `src/lib/storage/supabase-job-repository.ts`(사용자별 CRUD), `src/lib/storage/use-job-storage.ts`(계정 전환·가져오기), `src/components/auth-dialog.tsx`(로그인·회원가입).
