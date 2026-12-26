@@ -1,0 +1,32 @@
+# Credentials and local deployment metadata must never enter the build context.
+.env*
+**/.env*
+.vercel
+.git
+.github
+.vscode
+.idea
+infra/supabase
+
+# Generate dependencies, build output, and OCR models inside the Linux image.
+node_modules
+.next
+out
+.ocr-data
+.venv
+**/__pycache__
+**/*.py[cod]
+services/agent/.agent-state/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local tests and documentation are not required by next build or the runtime.
+tests
+coverage
+playwright-report
+test-results
+services/optimizer/test_optimizer.py
+playwright.config.*
+vitest.config.*
+README.md
+AGENTS.md

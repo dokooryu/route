@@ -1,0 +1,11 @@
+{
+  "job_id": "phase2_04",
+  "company": "ROUTE 가상 채용",
+  "title": "기술 공채 채용",
+  "position": "기술 공채",
+  "education": "직무별 상이",
+  "deadline_date": "2099-03-31",
+  "deadline_timezone": "Asia/Seoul",
+  "document_id": "phase2_04_jd",
+  "source_url": "https://jobs.example.test/phase2_04"
+}

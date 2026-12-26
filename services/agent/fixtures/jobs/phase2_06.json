@@ -1,0 +1,23 @@
+{
+  "job_id": "phase2_06",
+  "company": "ROUTE 가상 채용",
+  "title": "클라우드 개발 채용",
+  "position": "클라우드 개발",
+  "education": null,
+  "deadline_date": "2099-03-31",
+  "deadline_timezone": "Asia/Seoul",
+  "document_id": "phase2_06_jd",
+  "source_url": "https://jobs.example.test/phase2_06",
+  "related_documents": [
+    {
+      "document_id": "phase2_06_attachment",
+      "kind": "attachment",
+      "title": "지원자격표"
+    },
+    {
+      "document_id": "phase2_06_role",
+      "kind": "role",
+      "title": "일상 업무 소개"
+    }
+  ]
+}

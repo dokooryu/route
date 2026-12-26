@@ -1,0 +1,23 @@
+{
+  "job_id": "phase2_08",
+  "company": "ROUTE 가상 채용",
+  "title": "API 개발 채용",
+  "position": "API 개발",
+  "education": "학사 이상",
+  "deadline_date": "2099-04-07",
+  "deadline_timezone": "Asia/Seoul",
+  "document_id": "phase2_08_revised",
+  "source_url": "https://jobs.example.test/phase2_08",
+  "related_documents": [
+    {
+      "document_id": "phase2_08_jd",
+      "kind": "previous_version",
+      "title": "기존 공고"
+    },
+    {
+      "document_id": "phase2_08_amendment",
+      "kind": "amendment",
+      "title": "지원 마감 변경 공지"
+    }
+  ]
+}

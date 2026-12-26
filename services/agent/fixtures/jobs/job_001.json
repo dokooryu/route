@@ -1,0 +1,11 @@
+{
+  "job_id": "job_001",
+  "company": "A Company",
+  "title": "2027년 상반기 신입사원 공개채용",
+  "position": "AI 개발",
+  "education": "학력 무관",
+  "career": "신입",
+  "deadline_date": "2026-12-30",
+  "deadline_timezone": "Asia/Seoul",
+  "document_id": "doc_001"
+}

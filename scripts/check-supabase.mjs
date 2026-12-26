@@ -1,5 +1,8 @@
 import nextEnv from "@next/env";
-nextEnv.loadEnvConfig(process.cwd(), true, { info() {}, error() {} });
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+const frontendDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "../apps/frontend");
+nextEnv.loadEnvConfig(frontendDirectory, true, { info() {}, error() {} });
 const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
 if (!projectUrl || !key) {

@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://board.example.test/research", "title": "AI Research Engineer · 석사 경력", "fixture": "phase2_02",
+    "terms": ["ai", "개발", "research", "석사"],
+    "snippet": "석사 필수, 경력 우선. 유사 직무명: ML Platform"
+  },
+  {
+    "url": "https://jobs.example.test/phase2_01", "title": "AI 서비스 개발 · 이미 확인한 공고", "fixture": "phase2_01",
+    "terms": ["ai", "개발", "서비스"], "snippet": "학사 이상, Python 서비스 개발."
+  },
+  {
+    "url": "https://board.example.test/vision", "title": "Vision 연구 개발 · 석사", "fixture": "phase2_05",
+    "terms": ["ai", "개발", "vision"], "snippet": "석사 필수. 공개 페이지 본문을 읽을 수 없음.", "status": "no_text"
+  },
+  {
+    "url": "https://employer.example.test/technology", "title": "플랫폼 기술 직군 통합 채용", "terms": ["ml", "platform", "platform engineer"],
+    "snippet": "공고 목록과 세부 직무 링크. Healthcare 및 제조 사업부.", "status": "listing",
+    "text": "플랫폼 기술 채용 공고 모음. 각 직무 상세 링크에서 자격을 확인하세요.",
+    "links": ["https://jobs.example.test/phase2_08"]
+  },
+  {
+    "url": "https://jobs.example.test/phase2_08", "title": "API 개발 · ML Platform", "fixture": "phase2_08", "index": false,
+    "terms": ["api", "platform"], "snippet": "학사 이상. ML 플랫폼을 위한 API 서비스 개발."
+  },
+  {
+    "url": "https://board.example.test/cloud", "title": "Cloud 엔지니어 · 플랫폼", "status": "source_failure",
+    "terms": ["cloud", "클라우드", "플랫폼"], "snippet": "원문 확인 필요. 유사 직무명: Cloud Infrastructure"
+  },
+  {
+    "url": "https://jobs.example.test/phase2_06", "title": "클라우드 개발 · Cloud Infrastructure", "fixture": "phase2_06",
+    "terms": ["infrastructure", "제조", "manufacturing"], "snippet": "공식 첨부 지원자격표에서 필수 학력 확인."
+  },
+  {
+    "url": "https://jobs.example.test/phase2_03", "title": "의료 데이터 플랫폼 개발", "fixture": "phase2_03",
+    "terms": ["healthcare", "의료", "데이터", "python"], "snippet": "학사 가능, 석사 우대."
+  },
+  {
+    "url": "https://employer.example.test/design", "title": "프로덕트 디자이너", "status": "unsupported",
+    "terms": ["design", "designer"], "snippet": "디자인 직군 안내."
+  }
+]

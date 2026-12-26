@@ -1,0 +1,14 @@
+{
+  "bachelor": {
+    "profile": {"education": "학사 졸업", "skills": ["Python"], "preferred_roles": ["플랫폼 개발"]},
+    "keywords": ["AI", "개발"], "industries": ["의료", "제조"],
+    "known": ["https://jobs.example.test/phase2_01"],
+    "eligible": ["https://jobs.example.test/phase2_03", "https://jobs.example.test/phase2_06", "https://jobs.example.test/phase2_08"]
+  },
+  "master": {
+    "profile": {"education": "석사 졸업", "skills": ["Python"], "preferred_roles": ["AI Research"]},
+    "keywords": ["AI", "개발"], "industries": ["의료", "제조"],
+    "known": ["https://jobs.example.test/phase2_01"],
+    "eligible": ["https://board.example.test/research", "https://jobs.example.test/phase2_03", "https://jobs.example.test/phase2_06", "https://jobs.example.test/phase2_08"]
+  }
+}

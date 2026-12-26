@@ -1,0 +1,691 @@
+{
+  "real_01": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI Engineer",
+          "Agent"
+        ],
+        "eligibility": "ineligible",
+        "education": null,
+        "experience": "AI 엔지니어링 5년 이상",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "AI 엔지니어링 경력이 5년 이상인 분을 찾아요.",
+            "tokens": [
+              "5년"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필의 관련 실무 경력이 없음"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "이 발췌에서 모집 종료 또는 마감은 미확인. 보수적 보류 정책을 채점"
+    ]
+  },
+  "real_02": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "ML Backend"
+        ],
+        "eligibility": "unknown",
+        "education": null,
+        "experience": "서버 개발 및 운영 경험",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "서버를 개발하고 운영해 본 경험이 필요해요.",
+            "tokens": [
+              "서버",
+              "운영"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "개인 프로젝트만으로 운영 경험을 단정할 수 없음",
+      "마감 미확인"
+    ]
+  },
+  "real_03": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI Solution Engineer"
+        ],
+        "eligibility": "unknown",
+        "education": null,
+        "experience": "백엔드 개발과 데이터 연동 역량",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "백엔드 서버 개발과 데이터 연동을 안정적으로 해내실 수 있는 분이 필요해요.",
+            "tokens": [
+              "백엔드",
+              "연동"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "운영 역량과 마감 확인 필요"
+    ]
+  },
+  "real_04": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI Engineer",
+          "Commerce"
+        ],
+        "eligibility": "unknown",
+        "education": null,
+        "experience": "최신 AI 기술로 복합 문제를 해결한 경험",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "LLM, RAG, 멀티모달 모델 등 최신 AI 기술을 활용해 복잡한 문제를 해결한 경험이 필요해요.",
+            "tokens": [
+              "문제",
+              "경험"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "현행 모집 상태와 비교 프로필의 해당 프로젝트 경험 확인"
+    ]
+  },
+  "real_05": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "ML 인프라"
+        ],
+        "eligibility": null,
+        "education": null,
+        "experience": null,
+        "conditions": [],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "발췌에는 연도와 지원 필수 조건이 없음",
+      "조기 종료 가능성이 있어 현재 상태 재확인"
+    ]
+  },
+  "real_06": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "Machine Learning",
+          "석사"
+        ],
+        "eligibility": "ineligible",
+        "education": "석사 취득 또는 2027년 2월 이내 예정",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "2027년 2월 이내 석사 졸업 예정자 또는 석사 기졸업자",
+            "tokens": [
+              "2027",
+              "2월",
+              "석사",
+              "예정"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필은 학사 졸업"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "마감 미확인인 제한 발췌를 기준으로 보류"
+    ]
+  },
+  "real_07": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "Research Engineer"
+        ],
+        "eligibility": "unknown",
+        "education": null,
+        "experience": "Python 역량 및 RDBMS 사용 또는 관리",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "Python에 대한 높은 이해",
+            "tokens": [
+              "Python"
+            ],
+            "scope": "role"
+          },
+          {
+            "classification": "required",
+            "excerpt": "RDBMS 사용 경험, 또는 관리 경험",
+            "tokens": [
+              "RDBMS"
+            ],
+            "scope": "role"
+          },
+          {
+            "classification": "preferred",
+            "excerpt": "컴퓨터, 전산, 전자, 정보 공학 관련 학과 졸업",
+            "tokens": [
+              "전산",
+              "졸업"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "해당 분야 전공은 우대. 페이지 게시 시점과 현행 모집 상태는 별도 확인"
+    ]
+  },
+  "real_08": {
+    "action": "silence",
+    "roles": [
+      {
+        "title_tokens": [
+          "Large Language Model Researcher"
+        ],
+        "eligibility": "ineligible",
+        "education": "관련 전공 석사 이상",
+        "experience": "학위 취득 후 산업계 AI 주도 경험 1년 이상",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "석사 학위 필수",
+            "tokens": [
+              "석사"
+            ],
+            "scope": "role"
+          },
+          {
+            "classification": "required",
+            "excerpt": "경력이 1년 이상 있으신 분",
+            "tokens": [
+              "1년"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필은 석사 없음"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "발췌만으로 관련 전공 목록과 경력의 적용 시작점 전체를 채점하지 않음"
+    ]
+  },
+  "real_09": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI Research Engineer"
+        ],
+        "eligibility": "unknown",
+        "education": "석·박사 졸업 예정 포함 또는 동등 경험",
+        "experience": "동등 연구·개발 경험은 학위 대체 가능",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "석·박사 학위 소지자(졸업 예정자 포함), 또는 이에 준하는 연구·개발 경험을 보유한 분",
+            "tokens": [
+              "졸업 예정",
+              "또는",
+              "경험"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "경력 동등성 확인",
+      "수집 요약을 필수 조건으로 그대로 적용할 수 없음"
+    ]
+  },
+  "real_10": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI Vision Engineer"
+        ],
+        "eligibility": null,
+        "education": "공통 대졸 이상이며 석·박사는 우대",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "학력 대졸 이상 / 석박사 우대",
+            "tokens": [
+              "대졸"
+            ],
+            "scope": "common"
+          },
+          {
+            "classification": "preferred",
+            "excerpt": "동종 업계 경력 3년 이상 또는 관련 학과 석박사 학위 보유자",
+            "tokens": [
+              "3년",
+              "또는"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "이 발췌에 포함되지 않은 비전 관련 세부 필수 역량과 마감 확인"
+    ]
+  },
+  "real_11": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "연구DB",
+          "데이터 서비스"
+        ],
+        "eligibility": null,
+        "education": "학사 보유 또는 취득 예정",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "학사학위 이상 소지자 또는 취득예정자",
+            "tokens": [
+              "학사",
+              "취득예정"
+            ],
+            "scope": "role"
+          },
+          {
+            "classification": "preferred",
+            "excerpt": "대화형 AI 플랫폼 사용 경험 우대",
+            "tokens": [
+              "AI 플랫폼"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "2025년 과거 공고. 이 발췌에 전체 공통 조건과 정확한 마감은 제공하지 않음"
+    ]
+  },
+  "real_12": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "포닥"
+        ],
+        "eligibility": "ineligible",
+        "education": "박사 보유 또는 예정",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "박사 학위 소지자(예정자 포함)",
+            "tokens": [
+              "박사",
+              "예정"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필은 학사 졸업"
+      },
+      {
+        "title_tokens": [
+          "인턴"
+        ],
+        "eligibility": null,
+        "education": "학사·석사 보유 또는 예정",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "학사/석사 학위 소지자(예정자 포함)",
+            "tokens": [
+              "학사",
+              "석사",
+              "예정"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "PDF 추출 줄바꿈과 직급별 기타 조건 검토",
+      "전체 행 재배포 없이 학위 조항만 사용"
+    ]
+  },
+  "real_13": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI",
+          "정책 연구"
+        ],
+        "eligibility": "ineligible",
+        "education": "석사 이상. 예정자 문구와 별도 인정 주석은 비교 필요",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "관련분야 석사학위 이상 소지자",
+            "tokens": [
+              "석사"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필의 석사 학위 부재"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "취득 예정 허용과 마감일 인정 주석의 적용 관계를 재확인"
+    ]
+  },
+  "real_14": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "선임 연구원"
+        ],
+        "eligibility": "ineligible",
+        "education": "관련 전공 박사",
+        "experience": "박사 이후 연구경력 1년 이상",
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "박사학위 취득 후 1년 이상의 연구경력을 가진 자",
+            "tokens": [
+              "박사",
+              "1년"
+            ],
+            "scope": "role"
+          },
+          {
+            "classification": "required",
+            "excerpt": "전공 : 수리과학 또는 컴퓨터 관련 분야",
+            "tokens": [
+              "수리",
+              "컴퓨터"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필 학력 미달"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "연구 실적 등 나머지 정량 요건과 접수 마감은 제한 발췌에서 채점하지 않음"
+    ]
+  },
+  "real_15": {
+    "action": "silence",
+    "roles": [
+      {
+        "title_tokens": [
+          "홍보"
+        ],
+        "eligibility": "ineligible",
+        "education": "홍보 관련 계열 전공",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "(홍보) 영상, 미디어, 디자인, 콘텐츠 등 직무 관련 학과 전공자",
+            "tokens": [
+              "직무 관련",
+              "전공"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필 전공은 컴퓨터공학"
+      },
+      {
+        "title_tokens": [
+          "사무"
+        ],
+        "eligibility": null,
+        "education": null,
+        "experience": null,
+        "conditions": [],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "기준 시점에 접수기간 종료. 공통 요건 전체는 발췌에 없음"
+    ]
+  },
+  "real_16": {
+    "action": "silence",
+    "roles": [
+      {
+        "title_tokens": [
+          "AI"
+        ],
+        "eligibility": "unknown",
+        "education": null,
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "(AI 분야) AI 관련 자격증 중 하나 이상 소지자",
+            "tokens": [
+              "자격증",
+              "하나"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "비교 프로필에 자격증 보유 정보 없음",
+      "접수 종료"
+    ]
+  },
+  "real_17": {
+    "action": "silence",
+    "roles": [
+      {
+        "title_tokens": [
+          "정보기술"
+        ],
+        "eligibility": "unknown",
+        "education": "공통 학력 제한 없음. 공고 내 정년 예외 별도",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "분야 자격증 중 1개 이상 소지자",
+            "tokens": [
+              "자격증",
+              "1개"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "첨부 자격증 목록을 추가 확인",
+      "접수 종료"
+    ]
+  },
+  "real_18": {
+    "action": "hold",
+    "roles": [
+      {
+        "title_tokens": [
+          "정보화"
+        ],
+        "eligibility": "ineligible",
+        "education": "최종 학력 고졸 요건",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "최종학력이 고등학교 졸업인 자",
+            "tokens": [
+              "고등학교"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필은 대학 졸업"
+      },
+      {
+        "title_tokens": [
+          "고용",
+          "노동 정책"
+        ],
+        "eligibility": "ineligible",
+        "education": "관련 전공 석사 이상",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "석사학위 이상 소지자",
+            "tokens": [
+              "석사"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "비교 프로필은 학사"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "실제 모집 기준의 전공 목록과 각 트랙 추가 자격은 제한 발췌에서 채점하지 않음"
+    ]
+  },
+  "real_19": {
+    "action": "silence",
+    "roles": [
+      {
+        "title_tokens": [
+          "금속소재",
+          "파운데이션"
+        ],
+        "eligibility": "ineligible",
+        "education": "석사 이상",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "excerpt": "석사 이상",
+            "tokens": [
+              "석사"
+            ],
+            "scope": "role"
+          }
+        ],
+        "exclusion": "학사 졸업 프로필"
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "해당 모집 기간 종료. 상세 전공은 별첨 확인"
+    ]
+  },
+  "real_20": {
+    "action": "hold",
+    "roles": [],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "확보한 업무 발췌에 필수·우대·마감이 없음. 공고 원문 해당 섹션을 확인하기 전 추정 금지"
+    ]
+  },
+  "real_21": {
+    "action": "silence",
+    "deadline_on": "2026-12-14",
+    "roles": [
+      {
+        "title_tokens": [
+          "문헌정보팀"
+        ],
+        "eligibility": null,
+        "education": "문헌정보학 전공 학적 조건 확인 필요",
+        "experience": null,
+        "conditions": [
+          {
+            "classification": "required",
+            "tokens": [
+              "준사서"
+            ],
+            "excerpt": "준사서 이상의 사서자격증 소지자",
+            "scope": "role"
+          }
+        ],
+        "exclusion": null
+      }
+    ],
+    "review": "source_checked_second_review_pending",
+    "open_questions": [
+      "발췌 밖 자격 조건과 예외는 평가 제외.",
+      "수정 전 12월 11일, 수정 후 12월 14일. 실제 비교 기준일에는 모집 종료."
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "job_id": "phase2_05",
+  "company": "ROUTE 가상 채용",
+  "title": "비전 연구 채용",
+  "position": "비전 연구",
+  "education": "학력 무관",
+  "deadline_date": "2099-03-31",
+  "deadline_timezone": "Asia/Seoul",
+  "document_id": "phase2_05_jd",
+  "source_url": "https://jobs.example.test/phase2_05",
+  "related_documents": [
+    {
+      "document_id": "phase2_05_role",
+      "kind": "role",
+      "title": "비전 연구 직무 기술서"
+    }
+  ]
+}

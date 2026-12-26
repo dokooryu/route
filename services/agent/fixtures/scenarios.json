@@ -1,0 +1,88 @@
+{
+  "case_01": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_01",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_02": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_02",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_03": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_03",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_04": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_04",
+      "user_id": "phase2_graduate"
+    }
+  ],
+  "case_05": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_05",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_06": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_06",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_07": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_07",
+      "user_id": "phase2_bachelor"
+    },
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_07",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_08": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_08",
+      "user_id": "phase2_bachelor"
+    },
+    {
+      "event_type": "job_updated",
+      "job_id": "phase2_08",
+      "user_id": "phase2_bachelor",
+      "revision": "revised"
+    }
+  ],
+  "case_09": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_09",
+      "user_id": "phase2_bachelor"
+    }
+  ],
+  "case_10": [
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_10",
+      "user_id": "phase2_bachelor"
+    },
+    {
+      "event_type": "job_discovered",
+      "job_id": "phase2_10",
+      "user_id": "phase2_master"
+    }
+  ]
+}

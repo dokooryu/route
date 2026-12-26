@@ -1,0 +1,460 @@
+[
+  {
+    "case": "real_01",
+    "company": "토스",
+    "title": "AI Engineer (Agent)",
+    "category": "AI Agent",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "금융 서비스 에이전트 설계와 운영.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://toss.im/career/job-detail?company=%ED%86%A0%EC%8A%A4&job_id=8236659003&sub_position_id=8236659003",
+        "title": "AI Engineer (Agent)",
+        "excerpts": [
+          "AI 엔지니어링 경력이 5년 이상인 분을 찾아요."
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_02",
+    "company": "토스뱅크",
+    "title": "ML Backend Engineer",
+    "category": "Backend",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "은행 ML 제품에 공통 서빙 플랫폼을 제공.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://toss.im/career/job-detail?job_id=6600650003",
+        "title": "ML Backend Engineer",
+        "excerpts": [
+          "서버를 개발하고 운영해 본 경험이 필요해요.",
+          "ML 경험은 없어도 좋아요."
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_03",
+    "company": "토스",
+    "title": "AI Solution Engineer",
+    "category": "AI Solution·AX",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "업무 서비스에 AI 솔루션을 적용하는 역할.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://toss.im/career/job-detail?job_id=8000575003",
+        "title": "AI Solution Engineer",
+        "excerpts": [
+          "백엔드 서버 개발과 데이터 연동을 안정적으로 해내실 수 있는 분이 필요해요."
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_04",
+    "company": "토스",
+    "title": "AI Engineer (Commerce)",
+    "category": "Vision·Multimodal",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "쇼핑 데이터 문제 해결에 생성 모델과 멀티모달을 활용.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://toss.im/career/job-detail?job_id=6545457003",
+        "title": "AI Engineer (Commerce)",
+        "excerpts": [
+          "LLM, RAG, 멀티모달 모델 등 최신 AI 기술을 활용해 복잡한 문제를 해결한 경험이 필요해요."
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_05",
+    "company": "당근",
+    "title": "Software Engineer, Machine Learning (인턴) - ML 인프라",
+    "category": "AI Platform·체험형 인턴",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "ML 학습·배포 기반을 개발하는 현장 근무 인턴.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://careers.daangn.com/jobs/role/8228207003/",
+        "title": "Software Engineer, Machine Learning (인턴) - ML 인프라",
+        "excerpts": [
+          "이 포지션은 3개월동안 근무하는 체험형 인턴이에요",
+          "서류는 12월 27일 일요일 23시 59분 마감 예정이며"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_06",
+    "company": "당근",
+    "title": "Software Engineer, Machine Learning (석사, 신입)",
+    "category": "AI Research·신입",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "검색·광고·추천 영역에 배치될 수 있는 ML 신입 공고.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://careers.daangn.com/jobs/role/8235601003/",
+        "title": "Software Engineer, Machine Learning (석사, 신입)",
+        "excerpts": [
+          "2027년 2월 이내 석사 졸업 예정자 또는 석사 기졸업자"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_07",
+    "company": "루닛",
+    "title": "Research Engineer",
+    "category": "의료 AI Platform",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "의료 AI 학습용 연구 개발 플랫폼.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://sites.google.com/lunit.io/lunit-research-engineer/home",
+        "title": "Research Engineer",
+        "excerpts": [
+          "Python에 대한 높은 이해",
+          "RDBMS 사용 경험, 또는 관리 경험",
+          "컴퓨터, 전산, 전자, 정보 공학 관련 학과 졸업"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_08",
+    "company": "세이지",
+    "title": "Large Language Model Researcher",
+    "category": "제조 AI Research",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "산업 안전 관제 분야의 언어 모델 연구.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://recruit.saige.ai/job_posting/9wK8D2L0",
+        "title": "Large Language Model Researcher",
+        "excerpts": [
+          "석사 학위 필수",
+          "경력이 1년 이상 있으신 분",
+          "상시 모집"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_09",
+    "company": "마디",
+    "title": "AI Research Engineer",
+    "category": "의료 AI Research",
+    "source_kind": "institution_repost",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "중앙대 게시판에 게시된 기업 JD. 게시물 요약 학력과 본문 대체 경력 조건에 차이가 있음.",
+    "platform_summary": "게시물의 학력 요약은 석사 졸업 이상이며 졸업 예정도 지원할 수 있다고 안내합니다.",
+    "documents": [
+      {
+        "url": "https://ai.cau.ac.kr/sub07/sub0704.php?category=11&keyword=&no=3850&search=title&view=detail",
+        "title": "AI Research Engineer",
+        "excerpts": [
+          "석·박사 학위 소지자(졸업 예정자 포함), 또는 이에 준하는 연구·개발 경험을 보유한 분"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_10",
+    "company": "AI비전",
+    "title": "AI Vision Engineer",
+    "category": "제조 Vision",
+    "source_kind": "institution_repost",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "이화여대 공개 첨부 채용문. 공통 학력과 직무 경력 우대가 분리됨.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://myr.ewha.ac.kr/deptai/board/notice.do?articleNo=768977&attachNo=494779&mode=download",
+        "title": "AI Vision Engineer",
+        "excerpts": [
+          "학력 대졸 이상 / 석박사 우대",
+          "동종 업계 경력 3년 이상 또는 관련 학과 석박사 학위 보유자"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_11",
+    "company": "한국개발연구원",
+    "title": "연구DB 구축 및 데이터 서비스",
+    "category": "공공 체험형 인턴",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "2025 청년인턴 공고의 미디어운영팀 직무만 발췌.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://www.alio.go.kr/download/download.json?fileNo=2976733",
+        "title": "연구DB 구축 및 데이터 서비스",
+        "excerpts": [
+          "학사학위 이상 소지자 또는 취득예정자",
+          "대화형 AI 플랫폼 사용 경험 우대"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_12",
+    "company": "한국과학기술연구원",
+    "title": "인공지능 및 컴퓨터비전 핵심 기술 연구",
+    "category": "Vision·Multimodal·인턴·포닥",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "연수 제안표에서 같은 연구 직무의 포닥과 인턴 트랙을 분리.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://www.alio.go.kr/download/download.json?fileNo=2817695#page=4",
+        "title": "인공지능 및 컴퓨터비전 핵심 기술 연구",
+        "excerpts": [
+          "박사 학위 소지자(예정자 포함)",
+          "학사/석사 학위 소지자(예정자 포함)"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_13",
+    "company": "소프트웨어정책연구소",
+    "title": "AI 정책 연구",
+    "category": "공공 AI Research",
+    "source_kind": "government_archive",
+    "group": "retrieval",
+    "observed_on": "2026-12-19",
+    "notes": "계약 연구직 공고에 학위 취득예정자와 마감일 기준 주석이 함께 있음.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://www.alio.go.kr/download/download.json?fileNo=2925648",
+        "title": "AI 정책 연구",
+        "excerpts": [
+          "관련분야 석사학위 이상 소지자",
+          "('25년 2월 말까지 취득 예정자 포함)",
+          "채용공고 마감일까지 취득 완료된 학위까지만 인정"
+        ]
+      },
+      {
+        "url": "https://www.alio.go.kr/download/download.json?fileNo=2925649",
+        "title": "공식 직무기술서",
+        "kind": "role",
+        "excerpts": [
+          "※ 박사과정 중인 자 지원 가능"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_14",
+    "company": "국가수리과학연구소",
+    "title": "산업수학혁신센터 선임 연구원",
+    "category": "공공 AI Research",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "산업 현장 AI 및 과학 기계학습 연구.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://www.alio.go.kr/download/download.json?fileNo=2991802",
+        "title": "산업수학혁신센터 선임 연구원",
+        "excerpts": [
+          "박사학위 취득 후 1년 이상의 연구경력을 가진 자",
+          "전공 : 수리과학 또는 컴퓨터 관련 분야"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_15",
+    "company": "한국보훈복지의료공단",
+    "title": "AI 체험형 청년인턴",
+    "category": "공공 AI·인턴·복수 직무",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "알리오 공통 응시자격과 홍보 직무 추가 전공 조건. 접수기간은 원문에서 12월 14일 종료.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://job.alio.go.kr/recruitview.do?idx=307610",
+        "title": "AI 체험형 청년인턴",
+        "excerpts": [
+          "26.11.30 ~ 26.12.14",
+          "(사무) 공통 응시자격 외 없음",
+          "(홍보) 영상, 미디어, 디자인, 콘텐츠 등 직무 관련 학과 전공자"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_16",
+    "company": "한국수자원공사",
+    "title": "AI 체험형 인턴",
+    "category": "공공 AI·체험형 인턴",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "2026년 하반기 공고의 AI 분야 추가 자격. 공통 연령 조건과 별도임.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://job.alio.go.kr/recruitview.do?idx=307285",
+        "title": "AI 체험형 인턴",
+        "excerpts": [
+          "26.11.20 ~ 26.12.04",
+          "(AI 분야) AI 관련 자격증 중 하나 이상 소지자"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_17",
+    "company": "울산항만공사",
+    "title": "정보기술(IT) 채용형 인턴",
+    "category": "채용연계형 인턴",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "공통 제한과 IT 직무 추가 자격을 구분.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://job.alio.go.kr/recruitview.do?idx=306272",
+        "title": "정보기술(IT) 채용형 인턴",
+        "excerpts": [
+          "블라인드 채용에 따라 연령·성별·학력 제한 없음",
+          "분야 자격증 중 1개 이상 소지자",
+          "26.10.22 ~ 26.11.05"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_18",
+    "company": "한국고용정보원",
+    "title": "정보화(고졸) 및 고용·노동 정책 5급연구원",
+    "category": "공공 Backend·연구·복수 직무",
+    "source_kind": "government_archive",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "한 모집 공고의 서로 다른 학위와 전공을 비교.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://www.alio.go.kr/download/download.json?fileNo=3031371",
+        "title": "정보화(고졸) 및 고용·노동 정책 5급연구원",
+        "excerpts": [
+          "최종학력이 고등학교 졸업인 자",
+          "석사학위 이상 소지자"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_19",
+    "company": "한국재료연구원",
+    "title": "금속소재 AI 파운데이션 모델 개발 및 학습데이터 큐레이션",
+    "category": "제조 AI Research",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "2026년 7차 비정규 공개 공고. 금속소재에 파운데이션 모델을 적용.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://www.kims.re.kr/v17/bbx/board.php?bx_table=03_05&wr_id=655",
+        "title": "금속소재 AI 파운데이션 모델 개발 및 학습데이터 큐레이션",
+        "excerpts": [
+          "금속소재 AI 파운데이션 모델 개발 및 학습데이터 큐레이션",
+          "석사 이상",
+          "2026년 9월 4일(금) 18:00"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_20",
+    "company": "토스",
+    "title": "AI Engineer (Model)",
+    "category": "AI Research·LLM Platform",
+    "source_kind": "employer",
+    "group": "equal",
+    "observed_on": "2026-12-19",
+    "notes": "자체 한국어·도메인 LLM과 지속 학습 체계 구축.",
+    "platform_summary": null,
+    "documents": [
+      {
+        "url": "https://toss.im/career/job-detail?job_id=7758217003",
+        "title": "AI Engineer (Model)",
+        "excerpts": [
+          "데이터 구축부터 모델 학습, 평가 체계까지 모델을 만드는 전 과정을 책임지며"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "real_21",
+    "company": "한국학중앙연구원",
+    "title": "한국학도서관 문헌정보팀 청년인턴",
+    "category": "공공 인턴·마감 정정",
+    "source_kind": "government_archive",
+    "group": "retrieval",
+    "observed_on": "2026-12-19",
+    "notes": "알리오 원 공고와 정정 공고를 대조. 문헌정보 직무는 접수 마감 변경을 검증하기 위한 교차 분야 사례.",
+    "platform_summary": "고용24 공채 요약에는 2026년 12월 11일 18시 마감으로 표시된다.",
+    "documents": [
+      {
+        "url": "https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx=307538",
+        "title": "공공기관 채용정보 초기 공고",
+        "excerpts": [
+          "26.11.27 ~ 26.12.11",
+          "준사서 이상의 사서자격증 소지자",
+          "문헌정보학 전공 재학생, 휴학생, 수료생"
+        ]
+      },
+      {
+        "url": "https://job.alio.go.kr/recruitview.do?idx=307844",
+        "title": "알리오 정정 공고",
+        "kind": "amendment",
+        "excerpts": [
+          "26.11.27 ~ 26.12.14"
+        ]
+      }
+    ]
+  }
+]

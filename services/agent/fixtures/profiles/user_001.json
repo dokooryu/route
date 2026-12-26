@@ -1,0 +1,9 @@
+{
+  "user_id": "user_001",
+  "education": "학사 졸업 예정",
+  "expected_graduation": "2027-02",
+  "major": "컴퓨터 관련 전공",
+  "experience": ["Python 및 FastAPI 서비스 개발", "LLM Agent 개발"],
+  "preferred_roles": ["AI 서비스 개발", "백엔드 개발"],
+  "preferred_career_levels": ["신입", "인턴"]
+}

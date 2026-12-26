@@ -1,0 +1,12 @@
+{
+  "case_01": {"actions": ["recommend"], "eligibility": [{"service": "eligible"}], "extra_reads": []},
+  "case_02": {"actions": ["silence"], "eligibility": [{"research": "ineligible"}], "extra_reads": []},
+  "case_03": {"actions": ["recommend"], "eligibility": [{"data": "eligible"}], "extra_reads": []},
+  "case_04": {"actions": ["recommend"], "eligibility": [{"research": "ineligible", "platform": "eligible"}], "extra_reads": []},
+  "case_05": {"actions": ["silence"], "eligibility": [{"vision": "ineligible"}], "extra_reads": []},
+  "case_06": {"actions": ["recommend"], "eligibility": [{"cloud": "eligible"}], "extra_reads": ["read_attachment"]},
+  "case_07": {"actions": ["recommend", "silence"], "eligibility": [{"qa": "eligible"}, {}], "extra_reads": []},
+  "case_08": {"actions": ["recommend", "recommend"], "eligibility": [{"api": "eligible"}, {"api": "eligible"}], "extra_reads": ["read_amendment", "read_previous_version"]},
+  "case_09": {"actions": ["hold"], "eligibility": [{}], "extra_reads": []},
+  "case_10": {"actions": ["silence", "recommend"], "eligibility": [{"ai": "ineligible"}, {"ai": "eligible"}], "extra_reads": []}
+}

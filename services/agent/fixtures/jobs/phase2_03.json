@@ -1,0 +1,11 @@
+{
+  "job_id": "phase2_03",
+  "company": "ROUTE 가상 채용",
+  "title": "데이터 개발 채용",
+  "position": "데이터 개발",
+  "education": "학사 이상",
+  "deadline_date": "2099-03-31",
+  "deadline_timezone": "Asia/Seoul",
+  "document_id": "phase2_03_jd",
+  "source_url": "https://jobs.example.test/phase2_03"
+}
